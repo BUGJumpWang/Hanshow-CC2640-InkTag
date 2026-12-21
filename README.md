@@ -4,3 +4,5 @@
 ## 如何使用？
 你需要准备一个支持cJTAG的烧录器（例如XDS100V3），随后正确连接TMS TCK VCC GND，之后使用SmartRF Flash Programmer 2（参见TI官方资料）进行固件读取和刷写<br>
 在此之后，使用 https://solar2ain.github.io/ink-tag WebUI即可连接操作
+
+如果有任何问题请发Issue
