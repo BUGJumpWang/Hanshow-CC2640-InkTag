@@ -1,5 +1,7 @@
 # Stellar-M3N@ E31A / CC2640R2F → Ink-Tag
 
+> 本公共仓库保留此版本源码，但不分发其旧 HEX/BIN、构建目录、ZIP 或校验清单。文中下载路径及 SHA 仅作历史记录；详情见 [archive/README.md](../README.md)。
+
 当前交付 **v0.1.9 配对擦除测试候选版**：用户反馈 v0.1.8 残影进一步减轻，但仍有极淡红色和笔画边缘黑色残留。本版将擦除行前后正反向处理时序配对延长，保留写黑有效输出；仅有软件编码的成对增量，不证明电气电荷平衡或消残影合格。默认首次全刷后连续局刷，不按次数穿插全刷；原切页调度和 CC2640R2F 浏览器显示脚本保留。日常控制继续用原版 https://solar2ain.github.io/ink-tag/ 。新版实屏效果、长期稳定性和节电仍待实测。
 
 [刷写与验证](release/刷写与验证.md) · [v0.1.9 变更](docs/CHANGES-v0.1.9.md) · [网页主控名称](docs/WEBUI-CC2640R2F.md) · [局刷测试页](tools/clock-refresh-test.html) · [时钟预览](docs/previews/clock.png) · [日历预览](docs/previews/calendar.png)

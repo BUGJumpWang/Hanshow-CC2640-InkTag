@@ -108,86 +108,6 @@
       "bytes": 7373,
       "sha256": "ddf872b5bc2090b02e3f200c097f5177ccca0fee3cbbca128de6e02003390691"
     },
-    "ihope-golden.bin": {
-      "bytes": 131072,
-      "sha256": "2f9a78cdead84713a704891a53c60276799f9441c6033b4f192c29c93bd9df4d"
-    },
-    "ihopebleepd/.git/config": {
-      "bytes": 199,
-      "sha256": "8b6ef8f1be2763c462b2501887107e712c39330d4d770f50b19ef7451d218cc6"
-    },
-    "ihopebleepd/.git/description": {
-      "bytes": 73,
-      "sha256": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee"
-    },
-    "ihopebleepd/.git/HEAD": {
-      "bytes": 25,
-      "sha256": "b54be8326e7dcef9ca3e75c8bf67e3426b5ccb7be3dbae3d3f4dfcddcb699fd8"
-    },
-    "ihopebleepd/.git/hooks/applypatch-msg.sample": {
-      "bytes": 478,
-      "sha256": "0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7"
-    },
-    "ihopebleepd/.git/hooks/commit-msg.sample": {
-      "bytes": 1972,
-      "sha256": "efc1401b0e99d1ff51494d154d98b46c1e99059bcd8bf9f73cecde19fd3eb23b"
-    },
-    "ihopebleepd/.git/hooks/fsmonitor-watchman.sample": {
-      "bytes": 4611,
-      "sha256": "9159720099ad5595b8e66645cbfd47763c1e920f46e0b50ae75e642bbec57ef0"
-    },
-    "ihopebleepd/.git/hooks/post-update.sample": {
-      "bytes": 189,
-      "sha256": "81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5"
-    },
-    "ihopebleepd/.git/hooks/pre-applypatch.sample": {
-      "bytes": 424,
-      "sha256": "e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475"
-    },
-    "ihopebleepd/.git/hooks/pre-commit.sample": {
-      "bytes": 1649,
-      "sha256": "57185b7b9f05239d7ab52db045f5b89eb31348d7b2177eab214f5eb872e1971b"
-    },
-    "ihopebleepd/.git/hooks/pre-merge-commit.sample": {
-      "bytes": 416,
-      "sha256": "d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53"
-    },
-    "ihopebleepd/.git/hooks/pre-push.sample": {
-      "bytes": 1374,
-      "sha256": "ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a"
-    },
-    "ihopebleepd/.git/hooks/pre-rebase.sample": {
-      "bytes": 4898,
-      "sha256": "4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3"
-    },
-    "ihopebleepd/.git/hooks/pre-receive.sample": {
-      "bytes": 544,
-      "sha256": "a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989"
-    },
-    "ihopebleepd/.git/hooks/prepare-commit-msg.sample": {
-      "bytes": 1492,
-      "sha256": "e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619"
-    },
-    "ihopebleepd/.git/hooks/push-to-checkout.sample": {
-      "bytes": 2783,
-      "sha256": "a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f"
-    },
-    "ihopebleepd/.git/hooks/sendemail-validate.sample": {
-      "bytes": 2308,
-      "sha256": "44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92"
-    },
-    "ihopebleepd/.git/hooks/update.sample": {
-      "bytes": 3650,
-      "sha256": "8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106"
-    },
-    "ihopebleepd/.git/info/exclude": {
-      "bytes": 240,
-      "sha256": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1"
-    },
-    "ihopebleepd-main.zip": {
-      "bytes": 389120,
-      "sha256": "02c56e973f1cf91e1d08c60cd02acc3d3e107340fd00931658ff516cff2e41a1"
-    },
     "ink-tag/FETCHED.json": {
       "bytes": 734,
       "sha256": "3dc5565539303bd585c757c3bca00df395e713933170cfb5d6f5dcbda6c49558"
@@ -315,10 +235,6 @@
     "ink-tag/webui/src/protocol/testOperations.ts": {
       "bytes": 495,
       "sha256": "cc110bed24a5b21b73193dc24750535c0b8cbff318bb2190a7ca1b036bf2cd15"
-    },
-    "ink-tag-main.zip": {
-      "bytes": 1447363,
-      "sha256": "19701b37dcdb597f770a38d76de85ed57dc5c3b64db16a2ee5758cec785ede54"
     },
     "ink-tag-online.html": {
       "bytes": 1466,

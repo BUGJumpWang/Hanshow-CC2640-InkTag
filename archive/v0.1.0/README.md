@@ -1,5 +1,7 @@
 # Stellar-M3N@ E31A / CC2640R2F → Ink-Tag
 
+> 本公共仓库保留此版本源码，但不分发其旧 HEX/BIN、构建目录、ZIP 或校验清单。文中下载路径及 SHA 仅作历史记录；详情见 [archive/README.md](../README.md)。
+
 已生成用于汉朔 Stellar-M3N@ E31A 2.13 寸、104×212 面板的 Ink-Tag 协议兼容候选固件。目标是连接原版 https://solar2ain.github.io/ink-tag/ ，网页无需改代码。**当前为离线验证通过的候选版，尚未烧入实机；真实 BLE、屏幕显示和耗电仍待验收。**
 
 刷写文件及步骤见 [release/刷写与验证.md](release/刷写与验证.md)。

@@ -1,5 +1,7 @@
 # Stellar-M3N@ E31A / CC2640R2F → Ink-Tag
 
+> 本公共仓库保留此版本源码，但不分发其旧 HEX/BIN、构建目录、ZIP 或校验清单。文中下载路径及 SHA 仅作历史记录；详情见 [archive/README.md](../README.md)。
+
 当前交付 **v0.1.5 候选版**：为汉朔 Stellar-M3N@ E31A、2.13 寸 104×212 价签增加供电电压、MCU 温度，以及按参考图绘制的默认时钟和月历。连接原版 https://solar2ain.github.io/ink-tag/ ，无需修改在线网页。固件与预览来自本地构建及指令模拟，仍需实际刷写验收。
 
 [刷写与验证](release/刷写与验证.md) · [v0.1.5 变更](docs/CHANGES-v0.1.5.md) · [时钟预览](docs/previews/clock.png) · [日历预览](docs/previews/calendar.png)

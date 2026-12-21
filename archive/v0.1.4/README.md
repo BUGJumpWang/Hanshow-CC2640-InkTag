@@ -1,5 +1,7 @@
 # Stellar-M3N@ E31A / CC2640R2F → Ink-Tag
 
+> 本公共仓库保留此版本源码，但不分发其旧 HEX/BIN、构建目录、ZIP 或校验清单。文中下载路径及 SHA 仅作历史记录；详情见 [archive/README.md](../README.md)。
+
 已生成用于汉朔 Stellar-M3N@ E31A 2.13 寸、104×212 面板的 Ink-Tag 协议兼容候选固件。目标是连接原版 https://solar2ain.github.io/ink-tag/ ，网页无需改代码。**当前 v0.1.4 为 WebUI 连接回归修正候选版，九份离线报告通过，尚待实机复测。用户反馈 v0.1.2 普通功能正常、v0.1.3 在读取 InkTag 服务阶段超时；本版将启动状态从 1,720 字节降至 720 字节，NFC 缓冲区改为显式 NFC 请求时按需申请，内存不足返回 BUSY。保留 Type 4/NDEF、IRQ 和触碰命令，但每次 MCU 上电后须先经 BLE 查询/初始化 NFC 才能使用手机读取。自定义 NDEF 与序号仍仅在 RAM。**
 
 刷写文件及步骤见 [release/刷写与验证.md](release/刷写与验证.md)。

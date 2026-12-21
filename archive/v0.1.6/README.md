@@ -1,5 +1,7 @@
 # Stellar-M3N@ E31A / CC2640R2F → Ink-Tag
 
+> 本公共仓库保留此版本源码，但不分发其旧 HEX/BIN、构建目录、ZIP 或校验清单。文中下载路径及 SHA 仅作历史记录；详情见 [archive/README.md](../README.md)。
+
 当前交付 **v0.1.6 局刷实验候选版**：为汉朔 Stellar-M3N@ E31A、2.13 寸 104×212 价签增加时钟时分差分路径，默认一次局刷后原三色全刷，并改为等待下个分钟/小时边界。保留 v0.1.5 中文时钟、月历与 BATMON 遥测。连接原版 https://solar2ain.github.io/ink-tag/ ，无需修改在线网页。波形、红色保留及节电仍未实机验证。
 
 [刷写与验证](release/刷写与验证.md) · [v0.1.6 变更](docs/CHANGES-v0.1.6.md) · [局刷测试页](tools/clock-refresh-test.html) · [时钟预览](docs/previews/clock.png) · [日历预览](docs/previews/calendar.png)

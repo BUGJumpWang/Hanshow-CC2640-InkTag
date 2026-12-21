@@ -1,5 +1,13 @@
 /build/
+**/build/
 /tools/deps/
 **/__pycache__/
 *.pyc
 /dist/
+/.local/
+/archive/**/release/
+/archive/**/upstream/*.zip
+/archive/**/*.hex
+/archive/**/*.bin
+/ihopebleepd-2IN13-Factory-Preserved.hex
+/CC2640Backup.bin
