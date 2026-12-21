@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "source": "17 actual WebUI client methods (verbatim) talking to compiled Cortex-M3 firmware",
+  "checks": [
+    "HELLO and complete core initialization",
+    "concurrent background time sync and detail reads",
+    "original display-settings decoder",
+    "clear with WebUI extra argument and COMPLETE event",
+    "native clock/calendar via original syncTime/runV2DisplayWork",
+    "24 real upload chunks via original writeV2TransferChunk and commitV2Transfer",
+    "all request flags carry original release-v1 tag 0x10",
+    "no unmatched pending requests/completions or warning/error logs"
+  ],
+  "requests": 42,
+  "limitation": "BLE characteristic, unknown-board lookup, UI store and physical hardware are test doubles"
+}

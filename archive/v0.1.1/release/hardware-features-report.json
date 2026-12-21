@@ -1,0 +1,14 @@
+{
+  "result": "PASS",
+  "candidate_sha256": "47652546677bb414b3b20141e0b3ab8404c60259b8a77e167c4bf37cd2268425",
+  "checks": [
+    "per-device factory address, big-endian suffix, scan/GATT/identity name agreement; no fixed cloned MAC; invalid FCFG never passed to HCI",
+    "original EPD PIN ownership/settings preserved; green/blue outputs HIGH at open; GPIO writes skipped before PIN handle exists",
+    "active-low RGB masks 0..7 and red/green/blue scan; invalid mask rejected; tests automatically turn off",
+    "WebUI off/all/critical policies; blue refresh indicator replaces original DIO0 write; off/critical suppress normal refresh",
+    "locate blinking/stop/30-second bound/reconnect cancellation; no periodic wake after test ends",
+    "model-declared NFC capabilities/status decode with zero UID/NDEF/command capacities; unimplemented read/write fails explicitly",
+    "default transform 11 native clock is exact logical X reflection of previous transform 3, preserving other axis"
+  ],
+  "limitation": "NFC presence is declared by selected N board model, not measured. RGB pin assignment is user-provided; no physical RF/LED verification."
+}

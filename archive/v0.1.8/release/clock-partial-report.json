@@ -1,0 +1,131 @@
+{
+  "result": "PASS",
+  "candidate_sha256": "c1a7aa774cdf097ebdee028e33e01688b7afcd227165d10296f21fa0b3984ff5",
+  "implementation": "EXPERIMENTAL_CLOCK_DIFFERENTIAL",
+  "hardware_validation": "NOT_TESTED",
+  "default_partial_limit": 0,
+  "continuous_limit_value": 0,
+  "continuous_minutes_tested": 12,
+  "counter_saturation_tested": true,
+  "maintenance_limits": [
+    0,
+    1,
+    5
+  ],
+  "checks": [
+    "Waveform revision 3 differs from v0.1.7 at exactly LUT byte 46: final erase phase timing 9 to 12; erase row selects VSL and write-black row VSS during that slot; all active write-black timings, source codes, other timings and original analog settings unchanged; VSS is not proven no-drive",
+    "Eight compiled-digit transitions reconstruct the new black plane exactly under a nominal transition model; no changed bit overlaps red or lies outside the clock",
+    "Default continuous limit 0 performs twelve consecutive partial updates with no periodic full refresh, chains the actual previous-minute mask, keeps allocation stable and saturates its counter at 255 without wrapping or forcing a full",
+    "Explicit one/five comparison limits still insert full refresh, disabled continuous policy remains full-only and other maintenance limits are rejected",
+    "Midnight, time jumps, skipped minutes, transform/color/scale changes, calendar and original FFF1 invalidate the baseline and retain full-refresh behavior",
+    "Image transfer/abort keeps native clock paused; explicit return to clock establishes a new full baseline",
+    "Valid VDDS below 2.5 V defers automatic rendering without tight wake loops or forced full fallback; recovery after skipped minutes rebuilds fully; die-temperature gate excludes partial",
+    "Four BUSY-stuck stages stop all subsequent EPD commands, cut panel power, latch fault through native/FFF1/maintenance paths and retain BLE plus NFC queries",
+    "Unsynced indefinite wait, immediate pending draw, precise minute/hour deadlines, caller timeout, LED deadline, CCCD cancellation and RTC wrap are preserved",
+    "Compiled partial GPIO/SPI path cooperates with a chained 192-byte NFC read and queued BLE status during original task sleeps without persistent allocation or task-stack overflow in the model"
+  ],
+  "digit_cases": [
+    {
+      "before": "2026-09-20T14:08:00",
+      "after": "2026-09-20T14:09:00",
+      "nominal_draw_bits": 0,
+      "nominal_erase_bits": 51,
+      "old_ram_bytes": 2756,
+      "new_ram_bytes": 2756
+    },
+    {
+      "before": "2026-09-20T14:09:00",
+      "after": "2026-09-20T14:10:00",
+      "nominal_draw_bits": 51,
+      "nominal_erase_bits": 246,
+      "old_ram_bytes": 2756,
+      "new_ram_bytes": 2756
+    },
+    {
+      "before": "2026-09-20T09:59:00",
+      "after": "2026-09-20T10:00:00",
+      "nominal_draw_bits": 204,
+      "nominal_erase_bits": 342,
+      "old_ram_bytes": 2756,
+      "new_ram_bytes": 2756
+    },
+    {
+      "before": "2026-09-20T19:59:00",
+      "after": "2026-09-20T20:00:00",
+      "nominal_draw_bits": 399,
+      "nominal_erase_bits": 195,
+      "old_ram_bytes": 2756,
+      "new_ram_bytes": 2756
+    },
+    {
+      "before": "2026-09-20T14:59:00",
+      "after": "2026-09-20T15:00:00",
+      "nominal_draw_bits": 249,
+      "nominal_erase_bits": 147,
+      "old_ram_bytes": 2756,
+      "new_ram_bytes": 2756
+    },
+    {
+      "before": "2026-09-20T23:58:00",
+      "after": "2026-09-20T23:59:00",
+      "nominal_draw_bits": 0,
+      "nominal_erase_bits": 51,
+      "old_ram_bytes": 2756,
+      "new_ram_bytes": 2756
+    },
+    {
+      "before": "2026-11-30T19:19:00",
+      "after": "2026-11-30T19:20:00",
+      "nominal_draw_bits": 246,
+      "nominal_erase_bits": 99,
+      "old_ram_bytes": 2756,
+      "new_ram_bytes": 2756
+    },
+    {
+      "before": "2026-11-30T19:20:00",
+      "after": "2026-11-30T19:21:00",
+      "nominal_draw_bits": 0,
+      "nominal_erase_bits": 198,
+      "old_ram_bytes": 2756,
+      "new_ram_bytes": 2756
+    }
+  ],
+  "fault_injection": [
+    {
+      "stage": "initial",
+      "panel_commands_before_fault": 0,
+      "latched_until_mcu_reset": true
+    },
+    {
+      "stage": "reset",
+      "panel_commands_before_fault": 1,
+      "latched_until_mcu_reset": true
+    },
+    {
+      "stage": "update",
+      "panel_commands_before_fault": 22,
+      "latched_until_mcu_reset": true
+    },
+    {
+      "stage": "shutdown",
+      "panel_commands_before_fault": 24,
+      "latched_until_mcu_reset": true
+    }
+  ],
+  "waveform_revision": 3,
+  "erase_phase_timing_before": 9,
+  "erase_phase_timing_after": 12,
+  "changed_lut_indices_from_v017": [
+    46
+  ],
+  "previous_lut_sha256": "c6e8fef121eeca26913603efe45e11edd82eb9f96b9f9db4af5dfe1cdc2d2165",
+  "golden_lut_address": "0x1459c",
+  "golden_source_sha256": "f3cf3ff5f23d0be98b13a03964f11f50d90af9d989d289557031b9d8389b60d1",
+  "legacy_lut_source_sha256": "3e3a495dd1725c7e994424bb44e64c832d0191d612b2edc5c174a14132e0d914",
+  "lut_sha256": "2c307b1978523bd690215a7fd067011fdef90e2320426f4527c55cabf9b61c5f",
+  "partial_and_nfc_stack_minimum": "0x20001f28",
+  "observed_stack_headroom_bytes": 472,
+  "core_bytes": 724,
+  "elapsed_seconds": 185.14,
+  "limitations": "Digital transition model only: physical controller identity, LUT suitability, pigment motion/red retention, charge balance, real BUSY timing, panel temperature, radio preemption and energy savings have NOT been measured. User reports v0.1.7 no red new strokes on blank areas and reduced remaining ghosting; v0.1.8 erase timing and continuous operation are not physically qualified. Both old/new planes are fully rewritten after power cycling; no framebuffer is allocated on device."
+}

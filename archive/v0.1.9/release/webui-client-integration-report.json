@@ -1,0 +1,26 @@
+{
+  "result": "PASS",
+  "candidate_sha256": "19faeffb8d2aa1489c5c2ee435e183d2950bb3b498aa490fdf9519699c4f1ac2",
+  "source": "26 actual WebUI client methods and actual unknown-board LED resolver talking to compiled Cortex-M3 firmware",
+  "checks": [
+    "HELLO and complete core initialization",
+    "concurrent background time sync and detail reads; actual status/source decoders store 3.000 V and 24 C die temperature",
+    "original display-settings decoder",
+    "actual RGB capability resolver and LED off/all settings",
+    "original listTests/testLed/locateDevice/stopLocateDevice methods",
+    "original NFC capabilities/status/NDEF decoders and writeNfcWebLink method; RF EEPROM provisioning only on explicit valid NDEF write",
+    "clear with WebUI extra argument and COMPLETE event",
+    "actual syncTime/runV2DisplayWork with a real EPD idle dispatch between each wire request: one target update for clock/calendar in both directions",
+    "24 real upload chunks via original writeV2TransferChunk and commitV2Transfer",
+    "all request flags carry original release-v1 tag 0x10",
+    "no unmatched pending requests/completions or warning/error logs",
+    "actual local backup HTML script, JSON download, default NDEF provisioning, wrong-UID refusal and UID-bound RF restore against compiled firmware; DOM/Web Bluetooth transport mocked",
+    "actual clock experiment HTML defaults to continuous, queries/sets full-only, continuous and one/five comparison limits, against compiled firmware and rejects older firmware before sending maintenance, preserves release-v1 flags and sends no NFC command; DOM/Bluetooth mocked",
+    "MCU source patch changes one presentation line only; actual userscript uses compiled identity notifications, survives DOM rerenders, restores on other boards/disconnect, leaves application listeners intact and sends no BLE request"
+  ],
+  "requests": 70,
+  "maintenance_requests": 9,
+  "clock_maintenance_requests": 6,
+  "mcu_label_identity_requests": 1,
+  "limitation": "BLE characteristic, unknown-board lookup, UI store and physical hardware are test doubles"
+}

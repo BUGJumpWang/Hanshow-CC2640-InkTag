@@ -1,0 +1,36 @@
+{
+  "candidate_sha256": "2a660e4bbaf53f1b14dd2fd8b6d13a40b145e8d0f0efc7a281576d860e16a46e",
+  "offline_result": "PASS",
+  "hardware_result": "NOT_TESTED",
+  "reports": {
+    "emulation-report.json": {
+      "result": "PASS",
+      "sha256": "f4c7045302b86a0fe004027251222acf379dc7912d8cbe0c234fbb1bc4d45e95"
+    },
+    "golden-epd-report.json": {
+      "result": "PASS",
+      "sha256": "00e725566c9b0cdc9fd2d4420b4e3961c6e313902e198f6cacedb02e957128c2"
+    },
+    "hardware-features-report.json": {
+      "result": "PASS",
+      "sha256": "6b2c0b019423c685ba6664234008191364c70a5862a10ad77616312251522e6f"
+    },
+    "image-audit-report.json": {
+      "result": "PASS",
+      "sha256": "e2fb1a19b51f5047d85298731c355e203763e812f6dacde50d464925d9b2b042"
+    },
+    "webui-client-integration-report.json": {
+      "result": "PASS",
+      "sha256": "356ed9b37af02ab61324c10349b4da0c75e174881198b1806aed6846c294534a"
+    },
+    "webui-contract-report.json": {
+      "result": "PASS",
+      "sha256": "6e261f8e999e0e4912f7bc6aaf5badec455c81dea314d396d1e435f00d60765a"
+    },
+    "webui-image-emulation-report.json": {
+      "result": "PASS",
+      "sha256": "5086f7817f7d3186ea6f99701330746eeee4e69ecbc45e234bd70d009baab569"
+    }
+  },
+  "upstream_snapshot_sha256": "9d425d0be328d3a985e20cac5a6ce240f3dba76d263318827b07178a7819e56c"
+}

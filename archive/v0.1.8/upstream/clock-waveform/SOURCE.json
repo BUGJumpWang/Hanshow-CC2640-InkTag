@@ -1,0 +1,14 @@
+{
+  "title": "SSD1619A Rev 0.10 controller reference",
+  "author": "Solomon Systech",
+  "url": "https://www.e-paper-display.com/SSD1619ASpecification.pdf",
+  "sections": [
+    "6.6 phases and source voltage codes",
+    "6.7 70-byte LUT layout"
+  ],
+  "scope": "Encoding reference only; physical controller identity of this tag remains unconfirmed",
+  "implementation": "Only LUT index 46 differs from v0.1.7: TP[2B] 9 to 12; erase row code 10/VSL, write-black row code 00/VSS at that slot; longer VSS dwell is not proven no-drive",
+  "binary_sha256": null,
+  "retrieval_note": "Indexed primary PDF text inspected: sections 6.6 and 6.7 confirm phase encoding and 70-byte LUT layout. No binary is bundled and no PDF file hash is claimed. Direct binary retrieval failed (403 at one mirror or timeout). Alternate indexed mirror: https://www.buydisplay.com/download/ic/SSD1619.pdf; manufacturer product page: https://www.solomon-systech.com/product/SSD1619A",
+  "copyright": "No PDF redistributed and no third-party implementation copied"
+}

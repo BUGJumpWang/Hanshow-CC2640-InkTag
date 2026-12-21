@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "candidate_sha256": "7d24ab4e5b87543421ff9a639afe0bab5a4e0871a3f45b37fecd612f68d86237",
+  "source": "Real InkTag WebUI encoder -> compiled Cortex-M3 adapter -> original EPD ABI",
+  "frame_bytes": 5512,
+  "chunks": 24,
+  "crc32": "0x1b46995b",
+  "limitation": "Original hardware EPD functions and radio are mocked"
+}

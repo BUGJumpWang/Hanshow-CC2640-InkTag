@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "candidate_sha256": "c80407768ba7f63f29ae58e72da71ab8c5e9b91f9b85484d2b12ef2793d42098",
+  "source": "ihope EPD driver machine code with audited RGB call hooks executes through GPIO/SPI boundaries",
+  "checks": [
+    "BWR init/prepare/write/update/sleep sequence",
+    "real black/red RAM bytes from WebUI encoder",
+    "WebUI clear writes white/empty accent",
+    "native clock passes through original LUT and driver",
+    "NFC chained 192-byte read completes while original EPD refresh driver sleeps",
+    "task stack stays within original 900-byte allocation"
+  ],
+  "epd_stack_bottom": "0x20001d50",
+  "measured_minimum_sp": "0x20001e90",
+  "observed_stack_headroom_bytes": 320,
+  "limitation": "PIN/SPI hardware, delays, busy GPIO, heap and BLE ICall dispatch are mocked; RTOS preemption and radio are not executed"
+}

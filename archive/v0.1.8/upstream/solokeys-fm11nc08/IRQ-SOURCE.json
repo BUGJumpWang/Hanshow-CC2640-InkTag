@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/solokeys/solo2",
+  "commit": "45311f0b6761187d409ea3e7ea34f896810eb156",
+  "path": "runners/lpc55/board/src/nfc.rs",
+  "saved_as": "nfc-irq-reference.rs",
+  "license": "Apache-2.0",
+  "usage": "Reference for VCC/contact arbitration: leave Active/RxStart masked and defer SPI MainIrq reads until RxDone. No regulator settings imported."
+}

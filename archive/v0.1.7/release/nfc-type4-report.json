@@ -1,0 +1,23 @@
+{
+  "result": "PASS",
+  "candidate_sha256": "2265d3db85dd9a4f5fa330a13ed21adc8bd4c115746ea7f1cc60660cc99369d1",
+  "checks": [
+    "explicit valid SET_NFC_NDEF alone provisions three RF pages; verified waits, readback and no repeated programming; all 1012 other EEPROM bytes and regulator preserved",
+    "ISO7816 Type4 NDEF AID/CC/NDEF selects, CC TLV, READ BINARY/NLEN, invalid CLA/INS/offset/length status words",
+    "192-byte BLE NDEF response and negotiated reader FSDI=0; ISO-DEP response chaining stays within 16-byte RF frames including CRC",
+    "phone-style UPDATE BINARY with zero NLEN, I-block command chaining, coverage-checked atomic commit, CC write denial and bounds",
+    "duplicate I-block and R-NACK replay; deselect response; no duplicated APDU side effects",
+    "IKNC1 CRC and little-endian SET_TIME; PING/info/calendar/clock/pause/BLE-transfer/clear execute from queued EPD work only",
+    "stale nonzero sequences, CRC failure and unsupported slot command rejected; reusable sequence consumed once per RF activation",
+    "masked RxStart plus latched TxDone never causes SPI access during contactless reception; cached capabilities/status/snapshot are safe while RF RX is in progress",
+    "compiled original delay entry tail-branches to NFC-aware Task_sleep slices; RF APDU serviced during a 100-ms EPD wait, preserving requested EPD sleep ticks plus a 5-ms RF transmit guard",
+    "Completed RF response cache adds no polling wake; incomplete command chaining schedules one exact 10-second cleanup deadline and returns to indefinite idle; NFC path fits original EPD stack",
+    "bad UID/BCC/missing pins/absent device/regulator-FF never claim presence; EEPROM failure returns IO_ERROR and does not arm RF",
+    "cross-MCU-reset snapshot restore does not re-arm a restored non-Type4 mode; sequence wrap uses signed modular comparison",
+    "maintenance snapshot and UID-bound RF-only restore round-trip all EEPROM bytes; wrong-device snapshot rejected"
+  ],
+  "epd_stack_minimum_sp": "0x20001ec8",
+  "observed_stack_headroom_bytes": 376,
+  "peak_fixture_heap_bytes": 2136,
+  "limitation": "Compiled Cortex-M3 firmware executes against a mode-1 GPIO/SPI/FIFO/register/EEPROM model; real power, RF analogue frontend, bus timing, phone interoperability and RTOS preemption remain untested."
+}

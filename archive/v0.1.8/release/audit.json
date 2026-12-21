@@ -1,0 +1,218 @@
+{
+  "status": "candidate-not-hardware-verified",
+  "baseline_sha256": "f3cf3ff5f23d0be98b13a03964f11f50d90af9d989d289557031b9d8389b60d1",
+  "factory_backup_sha256": "795d57f6ee42045283f793512ad34a38ca6b8e8e24959a8a40f866532170c4f8",
+  "ccfg_sha256": "523d42b9277c0e7e8ca7c23ea688562c3c9ca04197a33c559f65ab11629bd81b",
+  "compiler": "E:\\ti\\ti-cgt-arm_18.12.2.LTS\\bin\\armcl.exe",
+  "candidate": "InkTag-CC2640-StellarM3N-v0.1.8-candidate.hex",
+  "candidate_sha256": "c1a7aa774cdf097ebdee028e33e01688b7afcd227165d10296f21fa0b3984ff5",
+  "rollback": "ihopebleepd-2IN13-rollback-preserve-NV.hex",
+  "rollback_sha256": "694f7289aa469c571fb0edd925627d75424960296b27b08a4600fbf69df89025",
+  "version": "0.1.8",
+  "default_transform": 11,
+  "device_name_format": "InkTag_XXXX",
+  "ble_address_source": "FCFG1 MAC_BLE at 0x500012e8; read per device at runtime",
+  "rgb_dio": {
+    "red": 1,
+    "green": 14,
+    "blue": 0,
+    "active_low": true
+  },
+  "telemetry": {
+    "source": "CC26x0r2 BATMON VDDS and calibrated die temperature",
+    "voltage_range_mv": [
+      1800,
+      3800
+    ],
+    "temperature_range_c": [
+      -40,
+      85
+    ],
+    "battery_percent": "unknown; voltage bands only"
+  },
+  "native_pages": {
+    "default_mode": "clock",
+    "default_week_start": "Monday; SET_TIME may select Sunday",
+    "canvas": [
+      212,
+      104
+    ],
+    "clock_refresh": "experimental continuous differential minute ticks after initial full baseline; no count-triggered full; full-only fallback",
+    "calendar_refresh": "hour and date changes",
+    "lunar_table": "ICU 77.1; lunar years 1969..2106",
+    "framebuffer": false,
+    "font": "OFL-1.1 Chinese bitmap subset; AGPL native ASCII strokes"
+  },
+  "experimental_clock_partial": {
+    "implementation": "EXPERIMENTAL_CLOCK_DIFFERENTIAL",
+    "hardware_validation": "NOT_TESTED",
+    "default_enabled": true,
+    "default_partial_limit": 0,
+    "continuous_limit_value": 0,
+    "counter_saturates_at": 255,
+    "count_triggered_full_refresh": false,
+    "maintenance_limits": [
+      0,
+      1,
+      5
+    ],
+    "full_ram_reseed_after_power_cycle": true,
+    "retains_controller_ram": false,
+    "automatic_vdds_floor_mv": 2500,
+    "partial_die_temperature_gate_c": [
+      15,
+      35
+    ],
+    "busy_delay_budget_ms": 10000,
+    "fault_latched_until_mcu_reset": true,
+    "lut_bytes": 70,
+    "waveform_source": "pinned golden BW ROM at 0x1459c; mask BB/WW; TP[2B] 9 to 12, other codes/timings unchanged from v0.1.7",
+    "waveform_revision": 3,
+    "erase_timing_byte_index": 46,
+    "erase_timing_before": 9,
+    "erase_timing_after": 12,
+    "prior_waveform_hardware_observation": "v0.1.7 user reports newly drawn strokes no longer red on blank areas; reduced but persistent old-stroke ghosting",
+    "display_sync_coalescing_seconds": 2,
+    "busy_admission": "GET_STATUS replies during refresh; SET_TIME/profile/mode/action/image-begin return not-queued BUSY",
+    "energy_savings": "NOT_MEASURED"
+  },
+  "nfc": {
+    "chip": "FM11NC08S",
+    "spi_mode": 1,
+    "ssn": 4,
+    "mosi": 5,
+    "sclk": 6,
+    "miso": 16,
+    "irq_n": 13,
+    "power": {
+      "vcc": "3 V continuous, user confirmed",
+      "vout": "CC2640R2F PIN22 VDDS3, user confirmed",
+      "regulator_and_energy_configuration": "preserved"
+    },
+    "implemented": "UID, Type4 ISO-DEP I/R blocks, NDEF RAM read/write, IRQ dispatch and IKNC1 command subset",
+    "rf_configuration": "RF EEPROM 0x3a0,0x3b0,0x3b4 only, on explicit SET_NFC_NDEF; first capture original RF bytes in RAM",
+    "ndef_persistence": "RAM only; default HTTPS WebUI URI after MCU reset",
+    "not_implemented": "batteryless/passive power qualification, field-level detector, shutdown wake, image-slot commands"
+  },
+  "included_ranges": [
+    "0x00000-0x1cfff",
+    "0x1f000-0x1ffff"
+  ],
+  "excluded_ranges": [
+    "0x1d000-0x1dfff factory",
+    "0x1e000-0x1efff runtime SNV"
+  ],
+  "extension_bytes": 18889,
+  "extension_end": "0x1b9cb",
+  "changed_original_bytes": 33,
+  "extension_sections": [
+    {
+      "name": ".text",
+      "start": "0x17000",
+      "size": 17062
+    },
+    {
+      "name": ".const",
+      "start": "0x1b2a8",
+      "size": 1827
+    }
+  ],
+  "hooks": [
+    {
+      "address": "0xacde",
+      "symbol": "ink_factory_bdaddr",
+      "target": "0x1adcd",
+      "before": "fcf746fd",
+      "after": "10f075f8"
+    },
+    {
+      "address": "0xae08",
+      "symbol": "ink_register",
+      "target": "0x18f21",
+      "before": "00f0e4fb",
+      "after": "0ef08af8"
+    },
+    {
+      "address": "0xb026",
+      "symbol": "ink_notify",
+      "target": "0x1a55d",
+      "before": "00f0fdfa",
+      "after": "0ff099fa"
+    },
+    {
+      "address": "0xb840",
+      "symbol": "ink_event_pend",
+      "target": "0x1a0d9",
+      "before": "faf70afd",
+      "after": "0ef04afc"
+    },
+    {
+      "address": "0xb844",
+      "symbol": "ink_epd_hook",
+      "target": "0x1b20d",
+      "before": "c007f6d5",
+      "after": "0ff0e2fc"
+    },
+    {
+      "address": "0xbc88",
+      "symbol": "ink_pin_open",
+      "target": "0x1aabd",
+      "before": "fdf729fa",
+      "after": "0ef018ff"
+    },
+    {
+      "address": "0xbd0c",
+      "symbol": "ink_refresh_led",
+      "target": "0x1b13d",
+      "before": "fff792ff",
+      "after": "0ff016fa"
+    },
+    {
+      "address": "0xbef4",
+      "symbol": "ink_refresh_led",
+      "target": "0x1b13d",
+      "before": "fff79efe",
+      "after": "0ff022f9"
+    },
+    {
+      "address": "0xbc42",
+      "symbol": "ink_epd_delay",
+      "target": "0x1a825",
+      "before": "c84a1368",
+      "after": "0ef0efbd"
+    }
+  ],
+  "symbols": {
+    "read_attribute": "0x1a5d9",
+    "write_attribute": "0x18d55",
+    "nfc_apdu": "0x17c39",
+    "nfc_frame": "0x19529",
+    "nfc_service": "0x19641",
+    "render_page": "0x18985",
+    "ink_notify": "0x1a55d",
+    "ink_pin_open": "0x1aabd",
+    "ink_event_pend": "0x1a0d9",
+    "ink_register": "0x18f21",
+    "ink_dispatch": "0x18265",
+    "ink_refresh_led": "0x1b13d",
+    "ink_factory_bdaddr": "0x1adcd",
+    "ink_nfc_irq": "0x1ac1d",
+    "ink_epd_delay": "0x1a825",
+    "ink_epd_hook": "0x1b20d"
+  },
+  "source_sha256": {
+    "firmware\\clock_partial.inc": "92e52acaebdd3fe605aaa123817e49329e5ed0232e30cf9adb13c3b13f59a83d",
+    "firmware\\extension.cmd": "754c7e7f282973fe246e12187c1ab06143f98c8b38f91374f0b8c2fe36476cf6",
+    "firmware\\golden_abi.h": "c49f091aca1df479707ac5694653b61e619eecb9b68398392a235483f6e83c8b",
+    "firmware\\hardware.inc": "bfc1d75fc6f65b6a334d92590dde8f9e86f088af30d2f452f740d7b64fd05112",
+    "firmware\\hooks.asm": "0e6f0bba285f197d7fa79a1a0eb5b66d123246424b2d6d815b3b1b1f1e7fc7e0",
+    "firmware\\inktag_compat.c": "deca26673e4929c2f66b5c9db2cbb19db54c08af471351c0ff81fd9e43fbde3a",
+    "firmware\\lunar_table.inc": "3becfcd344f23f98ade7d5fe68081d5a324f9c2de36ef25548b5b1ee8f8c7f84",
+    "firmware\\native_pages.inc": "bca6c618e1a197f6d486d6035b1b8861a5ae7113459359a984aa64bf6ec7743b",
+    "firmware\\nfc.inc": "be2391a3c4d20475d74911569c6b5796e30fdfad9aa68566aad922aa45f00280",
+    "firmware\\nfc_state.h": "f3e0e374332798f1ec354dd4f0943c724ef56d715dba755ebcc4a8e616a5f09a",
+    "firmware\\page_ascii.inc": "fdb211fb87133788a43a5675d81d5c51b206f2de07c05ad0881184bd4071b835",
+    "firmware\\page_font.inc": "5bc2ba937c4fdd8d539f6a031804c24e7039e92aca5d423700b9e9dbe6f3a158",
+    "firmware\\telemetry.inc": "b64920769660057067e80ba1ca1ad48c36b3ceeda86f1f3d117258846634eba0"
+  }
+}

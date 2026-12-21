@@ -1,0 +1,14 @@
+{
+  "result": "PASS",
+  "candidate_sha256": "47652546677bb414b3b20141e0b3ab8404c60259b8a77e167c4bf37cd2268425",
+  "source": "Actual solar2ain/ink-tag TypeScript encoders and decoders",
+  "checks": [
+    "HELLO/capabilities/device identity decoded",
+    "screen profile accepted by original registry",
+    "all 22048 pixels match X-corrected ihope packing at transform 11",
+    "BW and BWR encode correctly",
+    "real client release-v1 request tag (0x10), CRC32 and upload chunks generated"
+  ],
+  "controllerWireAlias": "0x20 SSD1619; physical EPD calls stay in original ihope binary",
+  "limitation": "No browser Bluetooth or physical tag was connected"
+}

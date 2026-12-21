@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "candidate_sha256": "b53de8c93d057e6040bff189ce584d9dbbf63c71dcdb58e9bcc28b2e38103883",
+  "checks": [
+    "HEX checksums/record layout/round-trip",
+    "exactly four patched Thumb BL sites",
+    "reset vectors/advertising payload/name/last flash page identical to golden",
+    "factory and SNV pages omitted from candidate and rollback",
+    "rollback byte-identical to golden for included addresses",
+    "readback tool accepts correct data and detects application/factory corruption"
+  ],
+  "note": "Address exclusion is an image property; it does not control a programmer using full-chip or range erase."
+}

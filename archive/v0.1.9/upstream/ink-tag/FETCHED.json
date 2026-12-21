@@ -1,0 +1,22 @@
+{
+  "repository": "https://github.com/solar2ain/ink-tag",
+  "ref": "main",
+  "files": {
+    "firmware/common/epd/inktag_epd_service.h": {
+      "bytes": 571,
+      "sha256": "1954648f81c4b29e61458f667cf8c302b90c2aa4719cc82bc3f2f4f3577a2a0e"
+    },
+    "firmware/common/protocol/inktag_protocol_core.h": {
+      "bytes": 4052,
+      "sha256": "53a17e71152b522bae9f63ebca19e6d394d5f600cec391b863fcb0f654b3148d"
+    },
+    "firmware/common/epd/inktag_protocol_v2.h": {
+      "bytes": 17716,
+      "sha256": "0cb956367a93e02c9262f11e1f9079c7bfeeb280f5c88391f0cb9d70e4523a92"
+    },
+    "LICENSE": {
+      "bytes": 34523,
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    }
+  }
+}

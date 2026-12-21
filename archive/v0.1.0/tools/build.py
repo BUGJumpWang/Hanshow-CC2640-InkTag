@@ -1,0 +1,97 @@
+from pathlib import Path
+import argparse, hashlib, json, os, subprocess, sys
+sys.path.insert(0,str(Path(__file__).resolve().parent/'deps'))
+from elftools.elf.elffile import ELFFile
+from hex_image import read_hex,write_hex,thumb_bl
+
+ROOT=Path(__file__).resolve().parents[1]
+GOLDEN_SHA='f3cf3ff5f23d0be98b13a03964f11f50d90af9d989d289557031b9d8389b60d1'
+FACTORY_SHA='795d57f6ee42045283f793512ad34a38ca6b8e8e24959a8a40f866532170c4f8'
+CCFG_SHA='523d42b9277c0e7e8ca7c23ea688562c3c9ca04197a33c559f65ab11629bd81b'
+HOOKS=[(0xae08,'00f0e4fb','ink_register'),(0xb026,'00f0fdfa','ink_notify'),
+       (0xb840,'faf70afd','ink_event_pend'),(0xb844,'c007f6d5','ink_epd_hook')]
+
+def digest(data):return hashlib.sha256(data).hexdigest()
+def run(args):
+    result=subprocess.run([str(a) for a in args],cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+    if result.stdout:print(result.stdout)
+    if result.returncode:raise SystemExit(result.returncode)
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--compiler',default=os.environ.get('TI_ARM_CGT','E:/ti/ti-cgt-arm_18.12.2.LTS'))
+    args=parser.parse_args()
+    golden=ROOT/'ihopebleepd-2IN13-Factory-Preserved.hex'
+    factory=ROOT/'CC2640Backup.bin'
+    assert digest(golden.read_bytes())==GOLDEN_SHA,'Wrong golden HEX'
+    assert digest(factory.read_bytes())==FACTORY_SHA,'Wrong factory backup'
+    original=read_hex(golden)
+    assert len(original)==126976
+    assert all(original[a]==0 for a in range(0x17000,0x1d000)),'Extension area is not golden zero fill'
+    ccfg=bytes(original[a] for a in range(0x1ffa8,0x20000))
+    assert digest(ccfg)==CCFG_SHA
+    for address,expected,name in HOOKS:
+        assert bytes(original[address+i] for i in range(4)).hex()==expected, f'Hook preimage {name}'
+    build=ROOT/'build';build.mkdir(exist_ok=True)
+    cgt=Path(args.compiler)
+    compiler=cgt/'bin/armcl.exe'
+    flags=['-mv7M3','--code_state=16','--abi=eabi','--endian=little','--enum_type=int',
+           '--c99','--opt_level=2','--opt_for_speed=0','--gen_func_subsections=on',
+           '--display_error_number','--diag_warning=225','--include_path='+str(cgt/'include'),'--include_path=firmware',
+           '--obj_directory=build']
+    run([compiler,*flags,'--compile_only','firmware/inktag_compat.c','firmware/hooks.asm'])
+    run([compiler,'-mv7M3','--code_state=16','--abi=eabi','--run_linker',
+         '--search_path='+str(cgt/'lib'),'firmware/extension.cmd','build/inktag_compat.obj','build/hooks.obj'])
+    extension={}
+    with (build/'inktag-extension.out').open('rb') as stream:
+        elf=ELFFile(stream)
+        symbols={symbol.name:symbol['st_value'] for symbol in elf.get_section_by_name('.symtab').iter_symbols()}
+        sections=[]
+        for section in elf.iter_sections():
+            if not (section['sh_flags'] & 2) or not section['sh_size']:continue
+            assert section['sh_type']!='SHT_NOBITS',f'Uninitialized RAM section {section.name}'
+            assert not section['sh_flags'] & 1,f'Writable section {section.name}'
+            start=section['sh_addr'];data=section.data()
+            assert 0x17000<=start<start+len(data)<=0x1d000,(section.name,hex(start))
+            assert section.name not in ('.cinit','.pinit','.init_array'), 'Runtime initializer is forbidden'
+            sections.append({'name':section.name,'start':hex(start),'size':len(data)})
+            for i,value in enumerate(data):
+                assert start+i not in extension
+                extension[start+i]=value
+    assert extension
+    safe={a:v for a,v in original.items() if a<0x1d000 or 0x1f000<=a<0x20000}
+    rollback=dict(safe)
+    safe.update(extension)
+    hooks=[]
+    for address,expected,name in HOOKS:
+        target=symbols[name]
+        replacement=thumb_bl(address,target)
+        safe.update({address+i:v for i,v in enumerate(replacement)})
+        hooks.append({'address':hex(address),'symbol':name,'target':hex(target),
+                      'before':expected,'after':replacement.hex()})
+    assert all(not 0x1d000<=a<0x1f000 for a in safe)
+    assert bytes(safe[a] for a in range(0x1ffa8,0x20000))==ccfg
+    permitted=set(extension)|{a+i for a,_,_ in HOOKS for i in range(4)}
+    changed={a for a in safe if safe[a]!=original[a]}
+    assert changed<=permitted,'Unexpected modification to original machine code'
+    release=ROOT/'release';release.mkdir(exist_ok=True)
+    candidate=release/'InkTag-CC2640-StellarM3N-v0.1.0-candidate.hex'
+    rollback_path=release/'ihopebleepd-2IN13-rollback-preserve-NV.hex'
+    write_hex(candidate,safe);write_hex(rollback_path,rollback)
+    assert read_hex(candidate)==safe
+    all_symbols={n:hex(a) for n,a in symbols.items() if n in ['ink_register','ink_notify','ink_dispatch','ink_event_pend','ink_epd_hook','read_attribute','write_attribute','render_page']}
+    report={'status':'candidate-not-hardware-verified','baseline_sha256':GOLDEN_SHA,
+      'factory_backup_sha256':FACTORY_SHA,'ccfg_sha256':CCFG_SHA,'compiler':str(compiler),
+      'candidate':candidate.name,'candidate_sha256':digest(candidate.read_bytes()),
+      'rollback':rollback_path.name,'rollback_sha256':digest(rollback_path.read_bytes()),
+      'included_ranges':['0x00000-0x1cfff','0x1f000-0x1ffff'],
+      'excluded_ranges':['0x1d000-0x1dfff factory','0x1e000-0x1efff runtime SNV'],
+      'extension_bytes':len(extension),'extension_end':hex(max(extension)+1),
+      'changed_original_bytes':len(changed-set(extension)),
+      'extension_sections':sections,'hooks':hooks,'symbols':all_symbols,
+      'source_sha256':{str(p.relative_to(ROOT)):digest(p.read_bytes()) for p in sorted((ROOT/'firmware').iterdir()) if p.is_file()}}
+    (release/'audit.json').write_text(json.dumps(report,indent=2)+'\n')
+    (build/'symbols.json').write_text(json.dumps(symbols,indent=2)+'\n')
+    print(json.dumps(report,indent=2))
+
+if __name__=='__main__':main()

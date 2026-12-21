@@ -1,0 +1,10 @@
+--- a/webui/src/protocol/boards.ts
++++ b/webui/src/protocol/boards.ts
+@@ -103,6 +103,7 @@
+ /** MCU presentation only. Never use this lossy label for OTA or GPIO selection. */
+ export function mcuDisplayName(firmwareIdentity: string) {
+   const identity = boardDisplayName(firmwareIdentity)
++  if (identity === 'cc2640r2_stellar_m3n') return 'CC2640R2F'
+   const chip = /^(tlsr8359|om6626|gr5331|gr551[35x]|nrf52832|nrf52811|da14585)(?:_|$)/.exec(identity)?.[1]
+   return chip === 'gr551x' ? 'GR551x' : chip?.toUpperCase() || '--'
+ }

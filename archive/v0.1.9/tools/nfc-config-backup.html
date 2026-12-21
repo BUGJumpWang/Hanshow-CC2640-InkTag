@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stellar-M3N NFC RF 配置备份</title>
+<style>body{font:16px/1.6 system-ui;max-width:760px;margin:40px auto;padding:0 20px;color:#202734}button,input{font:inherit;margin:5px 12px 5px 0;padding:8px}pre{white-space:pre-wrap;background:#f1f4f7;padding:16px;border-radius:6px}h1{font-size:24px}.note{border-left:3px solid #b27818;padding-left:14px}</style>
+<h1>FM11NC08S RF 配置备份与恢复</h1>
+<p>适用于本项目 v0.1.3 及以上候选固件，当前为 v0.1.9 配对擦除测试候选（擦除行正反处理时序配对延长，首次全刷后默认连续局刷；保留切页/连接修正、时钟、日历与遥测，新波形实屏待验）。请先断开在线 Ink-Tag 网页，再用 Chrome/Edge 连接。此页面不上传数据。</p>
+<p>v0.1.4 起每次 MCU 上电后由 NFC 查询按需初始化；此助手连接后会发起查询。状态 5（BUSY）表示设备忙或 NFC 可用内存不足，请停止其他操作后重试。仅普通 BLE 连接不会自动启用 NFC。</p>
+<p class="note">首次在在线网页写入 NFC NDEF 前，请先保存配置。备份记录本次 MCU 启动时读取到的原 RF 页；如果先写入、再断电重启，固件无法找回更早的配置。此工具不读写用户 EEPROM、UID 或稳压设置。</p>
+<button id="connect">连接 InkTag</button><button id="backup" disabled>保存 RF 配置 JSON</button><button id="enable" disabled>备份并启用默认网页 NDEF</button><button id="disconnect" disabled>断开连接</button>
+<h2>恢复已保存的 RF 配置</h2>
+<p>仅接受相同 NFC UID 的备份，只恢复 0x3A0、0x3B0、0x3B4 三页。恢复会停止当前 NFC 会话；请移开手机并停止屏幕操作。</p>
+<input id="file" type="file" accept="application/json,.json"><button id="restore" disabled>恢复所选 RF 配置</button>
+<pre id="log">尚未连接</pre>
+<script>
+'use strict';
+const SERVICE='62750001-d828-918d-fb46-b6c11c675aec',COMMAND='62750002-d828-918d-fb46-b6c11c675aec',VERSION='62750003-d828-918d-fb46-b6c11c675aec';
+let device,characteristic,snapshot,transaction=0,pending=null;
+const el=id=>document.getElementById(id),hex=a=>Array.from(a,b=>b.toString(16).padStart(2,'0')).join('');
+const unhex=s=>{if(typeof s!=='string'||!/^([0-9a-f]{2})*$/i.test(s))throw Error('无效十六进制字段');return Uint8Array.from(s.match(/../g)||[],v=>parseInt(v,16))};
+const log=s=>el('log').textContent=String(s);
+const state=connected=>{for(const id of ['backup','enable','restore','disconnect'])el(id).disabled=!connected;el('connect').disabled=connected};
+function notification(event){
+ const value=event.target.value,data=new Uint8Array(value.buffer,value.byteOffset,value.byteLength);
+ if(!pending||data[0]!==pending.opcode||data[1]!==pending.tx)return;
+ const p=pending;pending=null;clearTimeout(p.timer);
+ if(data[2])p.reject(Error('设备返回状态 '+data[2]));else p.resolve(data.slice(3));
+}
+async function request(payload=new Uint8Array(),opcode=0x7d){
+ if(!characteristic||!device.gatt.connected)throw Error('请先连接设备');
+ if(pending)throw Error('上一请求尚未完成');
+ const tx=transaction=transaction%255+1,frame=new Uint8Array(payload.length+3);frame.set([opcode,tx,0x10]);frame.set(payload,3);
+ return new Promise((resolve,reject)=>{
+  const timer=setTimeout(()=>{pending=null;reject(Error('请求超时'))},10000);pending={tx,opcode,resolve,reject,timer};
+  characteristic.writeValueWithResponse(frame).catch(error=>{if(pending?.tx===tx){pending=null;clearTimeout(timer);reject(error)}});
+ });
+}
+async function readSnapshot(){
+ const p=await request();if(p.length!==51||p[0]!==1)throw Error('不支持的配置快照');
+ snapshot={format:'StellarM3N-FM11NC08S-RF-v1',uid:hex(p.slice(4,11)),originalRf:hex(p.slice(11,23)),currentRf:hex(p.slice(23,35)),energyReadOnly:hex(p.slice(35,51)),regulatorReadOnly:p[3],ready:!!p[1],configuredThisBoot:!!p[2],deviceName:device.name||'',savedAt:new Date().toISOString()};
+ log(JSON.stringify(snapshot,null,2));return snapshot;
+}
+el('connect').onclick=async()=>{try{
+ if(!navigator.bluetooth)throw Error('此浏览器环境没有 Web Bluetooth。请用支持的 Chrome/Edge，必要时通过 localhost 打开此文件。');
+ device=await navigator.bluetooth.requestDevice({filters:[{namePrefix:'InkTag_'}],optionalServices:[SERVICE]});
+ const server=await device.gatt.connect(),service=await server.getPrimaryService(SERVICE),version=await service.getCharacteristic(VERSION);
+ const v=await version.readValue();if(v.byteLength!==5||v.getUint8(0)!==0x10||(v.getUint8(1)*65536+v.getUint8(2)*256+v.getUint8(3))<0x103)throw Error('需要 v0.1.3 或更高的本项目固件');
+ characteristic=await service.getCharacteristic(COMMAND);characteristic.addEventListener('characteristicvaluechanged',notification);await characteristic.startNotifications();
+ device.addEventListener('gattserverdisconnected',()=>{state(false);characteristic=null;if(pending){clearTimeout(pending.timer);pending.reject(Error('连接断开'));pending=null}});
+ state(true);await readSnapshot();
+}catch(e){log(e.message);if(device?.gatt.connected)device.gatt.disconnect();state(false)}};
+async function saveSnapshot(){
+ const data=await readSnapshot(),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'})),a=document.createElement('a');
+ a.href=url;a.download='FM11NC08S-'+data.uid+'-rf-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+el('backup').onclick=async()=>{try{await saveSnapshot()}catch(e){log(e.message)}};
+el('enable').onclick=async()=>{try{
+ await saveSnapshot();
+ const text='solar2ain.github.io/ink-tag/',ndef=Uint8Array.from([0xd1,1,text.length+1,0x55,4,...Array.from(text,c=>c.charCodeAt(0))]);
+ const payload=new Uint8Array(ndef.length+3);payload[0]=1;payload[1]=ndef.length;payload.set(ndef,3);
+ await request(payload,0x2b);await readSnapshot();el('log').textContent+='\n已启用默认网页 NDEF。请保留下载的 RF 备份，然后断开助手，再用手机触碰验证。';
+}catch(e){log(e.message)}};
+el('restore').onclick=async()=>{try{
+ const file=el('file').files[0];if(!file)throw Error('请先选择配置 JSON');const data=JSON.parse(await file.text()),current=await readSnapshot();
+ if(data.format!=='StellarM3N-FM11NC08S-RF-v1'||data.uid!==current.uid)throw Error('备份格式或 NFC UID 不匹配');
+ const uid=unhex(data.uid),rf=unhex(data.originalRf);if(uid.length!==7||rf.length!==12)throw Error('备份长度错误');
+ const payload=new Uint8Array(23);payload.set([82,70,118,49]);payload.set(uid,4);payload.set(rf,11);await request(payload);
+ await readSnapshot();el('log').textContent+='\n已恢复 RF 页。需要回退 MCU 固件时，请先断开此连接，再按刷写说明操作。';
+}catch(e){log(e.message)}};
+el('disconnect').onclick=()=>device?.gatt.disconnect();
+</script></html>

@@ -1,0 +1,184 @@
+{
+  "status": "candidate-not-hardware-verified",
+  "baseline_sha256": "f3cf3ff5f23d0be98b13a03964f11f50d90af9d989d289557031b9d8389b60d1",
+  "factory_backup_sha256": "795d57f6ee42045283f793512ad34a38ca6b8e8e24959a8a40f866532170c4f8",
+  "ccfg_sha256": "523d42b9277c0e7e8ca7c23ea688562c3c9ca04197a33c559f65ab11629bd81b",
+  "compiler": "E:\\ti\\ti-cgt-arm_18.12.2.LTS\\bin\\armcl.exe",
+  "candidate": "InkTag-CC2640-StellarM3N-v0.1.5-candidate.hex",
+  "candidate_sha256": "1c5d267b557f92f3fba1b98c1087cfcff1c29ee2c14a10dc7d6aad186862b537",
+  "rollback": "ihopebleepd-2IN13-rollback-preserve-NV.hex",
+  "rollback_sha256": "694f7289aa469c571fb0edd925627d75424960296b27b08a4600fbf69df89025",
+  "version": "0.1.5",
+  "default_transform": 11,
+  "device_name_format": "InkTag_XXXX",
+  "ble_address_source": "FCFG1 MAC_BLE at 0x500012e8; read per device at runtime",
+  "rgb_dio": {
+    "red": 1,
+    "green": 14,
+    "blue": 0,
+    "active_low": true
+  },
+  "telemetry": {
+    "source": "CC26x0r2 BATMON VDDS and calibrated die temperature",
+    "voltage_range_mv": [
+      1800,
+      3800
+    ],
+    "temperature_range_c": [
+      -40,
+      85
+    ],
+    "battery_percent": "unknown; voltage bands only"
+  },
+  "native_pages": {
+    "default_mode": "clock",
+    "default_week_start": "Monday; SET_TIME may select Sunday",
+    "canvas": [
+      212,
+      104
+    ],
+    "clock_refresh": "minute",
+    "calendar_refresh": "hour and date changes",
+    "lunar_table": "ICU 77.1; lunar years 1969..2106",
+    "framebuffer": false,
+    "font": "OFL-1.1 Chinese bitmap subset; AGPL native ASCII strokes"
+  },
+  "nfc": {
+    "chip": "FM11NC08S",
+    "spi_mode": 1,
+    "ssn": 4,
+    "mosi": 5,
+    "sclk": 6,
+    "miso": 16,
+    "irq_n": 13,
+    "power": {
+      "vcc": "3 V continuous, user confirmed",
+      "vout": "CC2640R2F PIN22 VDDS3, user confirmed",
+      "regulator_and_energy_configuration": "preserved"
+    },
+    "implemented": "UID, Type4 ISO-DEP I/R blocks, NDEF RAM read/write, IRQ dispatch and IKNC1 command subset",
+    "rf_configuration": "RF EEPROM 0x3a0,0x3b0,0x3b4 only, on explicit SET_NFC_NDEF; first capture original RF bytes in RAM",
+    "ndef_persistence": "RAM only; default HTTPS WebUI URI after MCU reset",
+    "not_implemented": "batteryless/passive power qualification, field-level detector, shutdown wake, image-slot commands"
+  },
+  "included_ranges": [
+    "0x00000-0x1cfff",
+    "0x1f000-0x1ffff"
+  ],
+  "excluded_ranges": [
+    "0x1d000-0x1dfff factory",
+    "0x1e000-0x1efff runtime SNV"
+  ],
+  "extension_bytes": 16923,
+  "extension_end": "0x1b21b",
+  "changed_original_bytes": 32,
+  "extension_sections": [
+    {
+      "name": ".text",
+      "start": "0x17000",
+      "size": 15096
+    },
+    {
+      "name": ".const",
+      "start": "0x1aaf8",
+      "size": 1827
+    }
+  ],
+  "hooks": [
+    {
+      "address": "0xacde",
+      "symbol": "ink_factory_bdaddr",
+      "target": "0x1a70d",
+      "before": "fcf746fd",
+      "after": "0ff015fd"
+    },
+    {
+      "address": "0xae08",
+      "symbol": "ink_register",
+      "target": "0x18ea5",
+      "before": "00f0e4fb",
+      "after": "0ef04cf8"
+    },
+    {
+      "address": "0xb026",
+      "symbol": "ink_notify",
+      "target": "0x19f09",
+      "before": "00f0fdfa",
+      "after": "0ef06fff"
+    },
+    {
+      "address": "0xb840",
+      "symbol": "ink_event_pend",
+      "target": "0x1a3f5",
+      "before": "faf70afd",
+      "after": "0ef0d8fd"
+    },
+    {
+      "address": "0xb844",
+      "symbol": "ink_epd_hook",
+      "target": "0x1aa71",
+      "before": "c007f6d5",
+      "after": "0ff014f9"
+    },
+    {
+      "address": "0xbc88",
+      "symbol": "ink_pin_open",
+      "target": "0x1a441",
+      "before": "fdf729fa",
+      "after": "0ef0dafb"
+    },
+    {
+      "address": "0xbd0c",
+      "symbol": "ink_refresh_led",
+      "target": "0x1a9bd",
+      "before": "fff792ff",
+      "after": "0ef056fe"
+    },
+    {
+      "address": "0xbef4",
+      "symbol": "ink_refresh_led",
+      "target": "0x1a9bd",
+      "before": "fff79efe",
+      "after": "0ef062fd"
+    },
+    {
+      "address": "0xbc42",
+      "symbol": "ink_epd_delay",
+      "target": "0x1a15d",
+      "before": "c84a1368",
+      "after": "0ef08bba"
+    }
+  ],
+  "symbols": {
+    "read_attribute": "0x19f85",
+    "write_attribute": "0x18d21",
+    "nfc_apdu": "0x17bf1",
+    "nfc_frame": "0x19253",
+    "nfc_service": "0x1936d",
+    "render_page": "0x18b71",
+    "ink_notify": "0x19f09",
+    "ink_pin_open": "0x1a441",
+    "ink_event_pend": "0x1a3f5",
+    "ink_register": "0x18ea5",
+    "ink_dispatch": "0x1874d",
+    "ink_refresh_led": "0x1a9bd",
+    "ink_factory_bdaddr": "0x1a70d",
+    "ink_nfc_irq": "0x1a55d",
+    "ink_epd_delay": "0x1a15d",
+    "ink_epd_hook": "0x1aa71"
+  },
+  "source_sha256": {
+    "firmware\\extension.cmd": "754c7e7f282973fe246e12187c1ab06143f98c8b38f91374f0b8c2fe36476cf6",
+    "firmware\\golden_abi.h": "2cf6ffbb0b8e9f5cd5f9d57d9649ce17379d664c9d7e80076a4500a06bc28813",
+    "firmware\\hardware.inc": "bfc1d75fc6f65b6a334d92590dde8f9e86f088af30d2f452f740d7b64fd05112",
+    "firmware\\hooks.asm": "0e6f0bba285f197d7fa79a1a0eb5b66d123246424b2d6d815b3b1b1f1e7fc7e0",
+    "firmware\\inktag_compat.c": "25bf265a7e96b4d35f0b96a8640b74922fc02fe41fdb30d92946875cd424f733",
+    "firmware\\lunar_table.inc": "3becfcd344f23f98ade7d5fe68081d5a324f9c2de36ef25548b5b1ee8f8c7f84",
+    "firmware\\native_pages.inc": "ed4cd1d8b9e48c2cf504f9c0761739d90858a8b2e736a8a657da63e28db47563",
+    "firmware\\nfc.inc": "be2391a3c4d20475d74911569c6b5796e30fdfad9aa68566aad922aa45f00280",
+    "firmware\\nfc_state.h": "f3e0e374332798f1ec354dd4f0943c724ef56d715dba755ebcc4a8e616a5f09a",
+    "firmware\\page_ascii.inc": "fdb211fb87133788a43a5675d81d5c51b206f2de07c05ad0881184bd4071b835",
+    "firmware\\page_font.inc": "5bc2ba937c4fdd8d539f6a031804c24e7039e92aca5d423700b9e9dbe6f3a158",
+    "firmware\\telemetry.inc": "b64920769660057067e80ba1ca1ad48c36b3ceeda86f1f3d117258846634eba0"
+  }
+}

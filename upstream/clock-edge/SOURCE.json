@@ -1,0 +1,15 @@
+{
+  "implementation": "Experimental radius-one Chebyshev neighborhood of disappearing clock strokes. Only surrounding old-white/target-white pixels are additionally classified as black-to-white in synthetic OLD RAM; all target black is excluded. The v0.1.9 LUT and target plane are unchanged.",
+  "qualification": "NOT_TESTED on this panel. A logical coverage experiment, not a proven physical fringe diagnosis or validated compensation algorithm.",
+  "primary_general_reference": {
+    "title": "Improving Electrophoretic Particle Motion Control in Electrophoretic Displays by Eliminating the Fringing Effect via Driving Waveform Design",
+    "publisher": "Micromachines",
+    "year": 2018,
+    "url": "https://www.mdpi.com/2072-666X/9/4/143",
+    "scope": "General evidence that edge artifacts can depend on neighboring pixels. No waveform parameters, drive voltages, timing values, or claimed performance are imported; the paper is not qualification of this tri-color panel."
+  },
+  "observation": "User supplied a photo and confirmed v0.1.9 at the automatic 21:09 to 21:10 transition. No original photo file is bundled.",
+  "digital_baseline_record": "v019-photo-transition.json",
+  "fixed_halo_radius_pixels": 1,
+  "physical_controller_identity": "UNCONFIRMED"
+}

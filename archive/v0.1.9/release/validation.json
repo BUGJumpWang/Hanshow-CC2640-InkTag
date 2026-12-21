@@ -1,0 +1,52 @@
+{
+  "candidate_sha256": "19faeffb8d2aa1489c5c2ee435e183d2950bb3b498aa490fdf9519699c4f1ac2",
+  "offline_result": "PASS",
+  "hardware_result": "NOT_TESTED",
+  "reports": {
+    "ble-startup-report.json": {
+      "result": "PASS",
+      "sha256": "91633a610f7f3f6c8b4fec1c7b0e1fc955661421563beb6f0b6ed68d0195706c"
+    },
+    "clock-partial-report.json": {
+      "result": "PASS",
+      "sha256": "07b495577f3d3913e7e2e0150ed7448bdd23e70584ade922cd4c428763a385e8"
+    },
+    "emulation-report.json": {
+      "result": "PASS",
+      "sha256": "449ffe8d995eee0ad1319e2a366f3dfa8205bab279d4e7600f64d7802b1e1421"
+    },
+    "golden-epd-report.json": {
+      "result": "PASS",
+      "sha256": "8b45072855b964826168e1d9e6e0bd33782f471ed673dba257f84abee404ff9f"
+    },
+    "hardware-features-report.json": {
+      "result": "PASS",
+      "sha256": "e8955a4af4d571f0aeda8ee90f30a86f3bba4813098ec1c1c9266662a26cfb1d"
+    },
+    "image-audit-report.json": {
+      "result": "PASS",
+      "sha256": "afc3fce4ad6eb8a164193a733bb620bb36f50308946effa235d3f8313c4da41f"
+    },
+    "native-pages-report.json": {
+      "result": "PASS",
+      "sha256": "68e9768e0818cedfb964a63c2e91bc07fbb21456a155c25a8ecc8ba6625d0cb0"
+    },
+    "nfc-type4-report.json": {
+      "result": "PASS",
+      "sha256": "84ee69f5070f230e747c32056abf826878b5688875392a29e354c15bd25e1327"
+    },
+    "webui-client-integration-report.json": {
+      "result": "PASS",
+      "sha256": "7234948261c44f982ff204569466ced3dff51f303dcb7a4d31478710d1b55629"
+    },
+    "webui-contract-report.json": {
+      "result": "PASS",
+      "sha256": "e8e4a1f545f77ee6d9b2eb53919a7f6904c4397d3355e3676d589104a655f542"
+    },
+    "webui-image-emulation-report.json": {
+      "result": "PASS",
+      "sha256": "2eee34dd254a2129a6e8857caaf8899b357aa581ad1607c31a0bbbca5d95be4d"
+    }
+  },
+  "upstream_snapshot_sha256": "c6999b526cce3aea022066bd3d4bb6dd7d2c0b104cfadda67feb28bfb80fa760"
+}

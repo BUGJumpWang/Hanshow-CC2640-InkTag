@@ -1,0 +1,14 @@
+{
+  "result": "PASS",
+  "candidate_sha256": "7d24ab4e5b87543421ff9a639afe0bab5a4e0871a3f45b37fecd612f68d86237",
+  "checks": [
+    "HEX checksums/record layout/round-trip",
+    "eight patched Thumb BL sites and one LR-preserving tail branch at the EPD delay entry",
+    "reset vectors/original advertising template/last flash page identical to golden",
+    "identity/scan response/RGB/event hooks and cooperative EPD delay exist only at audited sites",
+    "factory and SNV pages omitted from candidate and rollback",
+    "rollback byte-identical to golden for included addresses",
+    "readback tool accepts correct data and detects application/factory corruption"
+  ],
+  "note": "Address exclusion is an image property; it does not control a programmer using full-chip or range erase."
+}

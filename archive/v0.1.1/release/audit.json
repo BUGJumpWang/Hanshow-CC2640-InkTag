@@ -1,0 +1,124 @@
+{
+  "status": "candidate-not-hardware-verified",
+  "baseline_sha256": "f3cf3ff5f23d0be98b13a03964f11f50d90af9d989d289557031b9d8389b60d1",
+  "factory_backup_sha256": "795d57f6ee42045283f793512ad34a38ca6b8e8e24959a8a40f866532170c4f8",
+  "ccfg_sha256": "523d42b9277c0e7e8ca7c23ea688562c3c9ca04197a33c559f65ab11629bd81b",
+  "compiler": "E:\\ti\\ti-cgt-arm_18.12.2.LTS\\bin\\armcl.exe",
+  "candidate": "InkTag-CC2640-StellarM3N-v0.1.1-candidate.hex",
+  "candidate_sha256": "47652546677bb414b3b20141e0b3ab8404c60259b8a77e167c4bf37cd2268425",
+  "rollback": "ihopebleepd-2IN13-rollback-preserve-NV.hex",
+  "rollback_sha256": "694f7289aa469c571fb0edd925627d75424960296b27b08a4600fbf69df89025",
+  "version": "0.1.1",
+  "default_transform": 11,
+  "device_name_format": "InkTag_XXXX",
+  "ble_address_source": "FCFG1 MAC_BLE at 0x500012e8; read per device at runtime",
+  "rgb_dio": {
+    "red": 0,
+    "green": 1,
+    "blue": 14,
+    "active_low": true
+  },
+  "nfc": "model-declared presence only, not probed; RF type and MCU UID/NDEF/IRQ interface unconfirmed",
+  "included_ranges": [
+    "0x00000-0x1cfff",
+    "0x1f000-0x1ffff"
+  ],
+  "excluded_ranges": [
+    "0x1d000-0x1dfff factory",
+    "0x1e000-0x1efff runtime SNV"
+  ],
+  "extension_bytes": 6746,
+  "extension_end": "0x18a5a",
+  "changed_original_bytes": 30,
+  "extension_sections": [
+    {
+      "name": ".text",
+      "start": "0x17000",
+      "size": 6400
+    },
+    {
+      "name": ".const",
+      "start": "0x18900",
+      "size": 346
+    }
+  ],
+  "hooks": [
+    {
+      "address": "0xacde",
+      "symbol": "ink_factory_bdaddr",
+      "target": "0x186a5",
+      "before": "fcf746fd",
+      "after": "0df0e1fc"
+    },
+    {
+      "address": "0xae08",
+      "symbol": "ink_register",
+      "target": "0x17db1",
+      "before": "00f0e4fb",
+      "after": "0cf0d2ff"
+    },
+    {
+      "address": "0xb026",
+      "symbol": "ink_notify",
+      "target": "0x18169",
+      "before": "00f0fdfa",
+      "after": "0df09ff8"
+    },
+    {
+      "address": "0xb840",
+      "symbol": "ink_event_pend",
+      "target": "0x185ad",
+      "before": "faf70afd",
+      "after": "0cf0b4fe"
+    },
+    {
+      "address": "0xb844",
+      "symbol": "ink_epd_hook",
+      "target": "0x18881",
+      "before": "c007f6d5",
+      "after": "0df01cf8"
+    },
+    {
+      "address": "0xbc88",
+      "symbol": "ink_pin_open",
+      "target": "0x184cd",
+      "before": "fdf729fa",
+      "after": "0cf020fc"
+    },
+    {
+      "address": "0xbd0c",
+      "symbol": "ink_refresh_led",
+      "target": "0x1881d",
+      "before": "fff792ff",
+      "after": "0cf086fd"
+    },
+    {
+      "address": "0xbef4",
+      "symbol": "ink_refresh_led",
+      "target": "0x1881d",
+      "before": "fff79efe",
+      "after": "0cf092fc"
+    }
+  ],
+  "symbols": {
+    "read_attribute": "0x181e5",
+    "write_attribute": "0x17c2d",
+    "render_page": "0x17aa9",
+    "ink_notify": "0x18169",
+    "ink_pin_open": "0x184cd",
+    "ink_event_pend": "0x185ad",
+    "ink_register": "0x17db1",
+    "ink_dispatch": "0x17f01",
+    "ink_refresh_led": "0x1881d",
+    "ink_factory_bdaddr": "0x186a5",
+    "ink_epd_hook": "0x18881"
+  },
+  "source_sha256": {
+    "firmware\\extension.cmd": "20ada28bd554b4eec3195a0ec0f334c4be5bc25586469eb3e39418531faba4ed",
+    "firmware\\golden_abi.h": "aa4eb5eaa6ab3cf38177af416f11a9834877dd6cc7cfa7897a28653ca2f4b369",
+    "firmware\\hardware.inc": "7fa41a7a0a147e7df622b85357cf149ba7956436878ccdeba8e541a64f98529a",
+    "firmware\\hooks.asm": "0e6f0bba285f197d7fa79a1a0eb5b66d123246424b2d6d815b3b1b1f1e7fc7e0",
+    "firmware\\inktag_compat.c": "fb5e462875327171c352998ea2707648c3b11030a8a81a89b9a3d13333c1b64d",
+    "firmware\\native_pages.inc": "4d42c7b1d359450b573c34ad0f6e3ddd922c01e91858cd23d4b5c61080a2a96b"
+  }
+}

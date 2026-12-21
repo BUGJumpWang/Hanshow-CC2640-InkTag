@@ -1,0 +1,32 @@
+{
+  "result": "PASS",
+  "checks": [
+    "EPD task waits for new event before service registration/hello/version/ATT MTU inference",
+    "capabilities/identity/screen wire payloads",
+    "time synchronization/timezone/RTC progression",
+    "invalid packets/unsupported capabilities/four concurrent commands/FIFO/backpressure/no node leak",
+    "5512-byte black/red upload/CRC/plane polarity/duplicate write/commit completion",
+    "mono red-plane clearing/out-of-order/incomplete commit/abort",
+    "CRC mismatch rejects refresh",
+    "new CCCD session discards transfer/queued requests without entering legacy parser",
+    "inactive transfer timeout/panel sleep",
+    "original FFF1 callback/task branches/notification function remain operational",
+    "native clock bitmap/white clear/EPD-task periodic wake",
+    "notification resource failure/same-packet retry",
+    "small ATT MTU fails identity explicitly rather than truncating it"
+  ],
+  "checks_count": 13,
+  "elapsed_seconds": 6.172,
+  "persistent_allocations": [
+    [
+      536883200,
+      8
+    ],
+    [
+      536883208,
+      696
+    ]
+  ],
+  "peak_heap_bytes": 960,
+  "limitation": "TI BLE scheduler, radio, physical panel and programmer erase behavior are mocked, not hardware validated"
+}

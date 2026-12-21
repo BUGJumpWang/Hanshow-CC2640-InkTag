@@ -1,0 +1,18 @@
+{
+  "result": "PASS",
+  "candidate_sha256": "2a660e4bbaf53f1b14dd2fd8b6d13a40b145e8d0f0efc7a281576d860e16a46e",
+  "checks": [
+    "per-device factory address, big-endian suffix, scan/GATT/identity name agreement; no fixed cloned MAC; invalid FCFG never passed to HCI",
+    "original EPD PIN ownership/settings preserved; red/green added outputs HIGH at open; GPIO writes skipped before PIN handle exists",
+    "active-low RGB masks 0..7 and red/green/blue scan; invalid mask rejected; tests automatically turn off",
+    "WebUI off/all/critical policies; blue refresh indicator replaces original DIO0 write; off/critical suppress normal refresh",
+    "locate blinking/stop/30-second bound/reconnect cancellation; no periodic wake after test ends",
+    "actual SPI mode-1 GPIO transactions read live 7-byte NFC UID with both cascade BCCs; independent PIN ownership and parked CS/SCLK/MOSI",
+    "NFC missing bus/pins/all-zero/all-FF/bad-BCC responses never claim presence; re-probe clears stale UID; only EEPROM/register read commands emitted",
+    "IRQ_N low is diagnostic LOW_SAMPLED only, without FIELD_DETECT/WAKE claims; NDEF/commands explicitly unsupported",
+    "default transform 11 native clock is exact logical X reflection of previous transform 3, preserving other axis"
+  ],
+  "nfc_epd_stack_minimum_sp": "0x20001f80",
+  "nfc_epd_stack_observed_headroom_bytes": 560,
+  "limitation": "NFC SPI/UID model and RGB GPIO assertions execute compiled firmware; actual power, NFC RF, timing and physical LEDs remain unverified."
+}

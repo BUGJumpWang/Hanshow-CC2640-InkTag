@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/TakWolf/fusion-pixel-font",
+  "release": "2026.11.10",
+  "release_archive_sha256": "e1bdda8e7882ba184fd4648edc16f4153d97525e13c23bb15499171cbc685737",
+  "source_file": "fusion-pixel-10px-monospaced-zh_hans.otf.woff2",
+  "source_sha256": "5e6f049fe8a108614fa7c2d836ef79aa7e7cfb26997685d1b26278a163c05e87",
+  "license": "OFL-1.1",
+  "derivative_name": "InkTag native page bitmap subset",
+  "rasterizer": {
+    "pillow": "11.3.0",
+    "fonttools": "4.59.0",
+    "size": 10,
+    "baseline": 8
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "repository": "https://github.com/solar2ain/ink-tag",
+  "requested_ref": "main",
+  "commit_sha": null,
+  "note": "Exact file bytes are pinned; newly inspected page components do not replace the protocol/client snapshot and were not deployed",
+  "license": "upstream/ink-tag/LICENSE",
+  "identity_unchanged": "cc2640r2_stellar_m3n",
+  "files": [
+    {
+      "path": "upstream/ink-tag/webui/src/pages/DashboardPage.tsx",
+      "url": "https://raw.githubusercontent.com/solar2ain/ink-tag/main/webui/src/pages/DashboardPage.tsx",
+      "bytes": 18986,
+      "sha256": "10b266deb32f62422cac0963445214192cd827e6dd717667d2f9ece2ab550b2c",
+      "retrieved_date": "2026-11-30",
+      "purpose": "read-only MCU field and dt/dd structure inspection"
+    },
+    {
+      "path": "upstream/ink-tag/webui/src/pages/DevicePage.tsx",
+      "url": "https://raw.githubusercontent.com/solar2ain/ink-tag/main/webui/src/pages/DevicePage.tsx",
+      "bytes": 77380,
+      "sha256": "d4cd479588938d3398adc4f439682a7b658f081c6a3f03a0f7e1ffe0290b78fe",
+      "retrieved_date": "2026-11-30",
+      "purpose": "read-only MCU field and dt/dd structure inspection"
+    },
+    {
+      "path": "upstream/ink-tag/webui/src/protocol/boards.ts",
+      "url": "https://raw.githubusercontent.com/solar2ain/ink-tag/main/webui/src/protocol/boards.ts",
+      "bytes": 7625,
+      "sha256": "c55c1507f80ac5fb4a31bd615d4f70ba2ba2e1b31eb8637f0ba5369aa7f53d3f",
+      "note": "original pinned protocol snapshot; patch checked against these exact bytes"
+    }
+  ]
+}

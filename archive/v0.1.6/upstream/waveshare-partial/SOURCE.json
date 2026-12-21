@@ -1,0 +1,9 @@
+{
+  "url": "https://raw.githubusercontent.com/eleree/depg0213rh/4c6d36233751df2ace820333996b713e27e543fa/01.software/epd2in13/User/e-Paper/EPD_2in13_V2.c",
+  "reference_commit": "4c6d36233751df2ace820333996b713e27e543fa",
+  "path": "01.software/epd2in13/User/e-Paper/EPD_2in13_V2.c",
+  "sha256": "3e3a495dd1725c7e994424bb44e64c832d0191d612b2edc5c174a14132e0d914",
+  "license": "MIT permission in original header; retained verbatim in LICENSE",
+  "reuse": "First 70 bytes of EPD_2IN13_V2_lut_partial_update; no transplanted VCOM, 250-row configuration, ping-pong or 0x37 commands",
+  "hardware_qualification": "NOT_TESTED on Stellar-M3N E31A / DEPG0213RHS75AF1CP"
+}

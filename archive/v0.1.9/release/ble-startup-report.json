@@ -1,0 +1,67 @@
+{
+  "result": "PASS",
+  "candidate_sha256": "19faeffb8d2aa1489c5c2ee435e183d2950bb3b498aa490fdf9519699c4f1ac2",
+  "checks": [
+    "Original golden heap manager machine code executes with real 0x200029c8..0x20003fff bounds; interrupt primitives only are stubbed",
+    "With 4560 bytes reserved as a synthetic pre-existing load, legacy v0.1.2 registers and v0.1.3 silently omits InkTag when archived images are available",
+    "Current InkTag service, version read, CCCD and HELLO succeed under the same constrained golden heap",
+    "No startup or HELLO NFC allocation, pin acquisition or SPI traffic",
+    "NFC reports BUSY under low memory, retains core service and leaks no memory; HELLO still works after every failure",
+    "NFC allocation failure after heap check returns BUSY without null access or leaks; normal IRQ/delay paths tolerate unallocated NFC",
+    "Optional NFC initializes once when the original heap has room and preserves at least 1024 free bytes in the tested fixture",
+    "Failed GATT service registration preserves original anchor-clear behavior and retains attribute storage lifetime"
+  ],
+  "memory": {
+    "startup_core_bytes": 724,
+    "optional_nfc_bytes": 996,
+    "healthy_golden_heap_before": {
+      "total": 5687,
+      "free": 2439,
+      "largest": 2204
+    },
+    "healthy_golden_heap_after": {
+      "total": 5687,
+      "free": 1439,
+      "largest": 1204
+    }
+  },
+  "current": {
+    "version": "0.1.9",
+    "image_sha256": "19faeffb8d2aa1489c5c2ee435e183d2950bb3b498aa490fdf9519699c4f1ac2",
+    "reserved_fixture_bytes": 4560,
+    "ink_service_registered": true,
+    "state_present": true,
+    "heap_after_registration": {
+      "total": 5687,
+      "free": 379,
+      "largest": 144
+    }
+  },
+  "historical_comparison": [
+    {
+      "version": "0.1.2",
+      "image_sha256": "2a660e4bbaf53f1b14dd2fd8b6d13a40b145e8d0f0efc7a281576d860e16a46e",
+      "reserved_fixture_bytes": 4560,
+      "ink_service_registered": true,
+      "state_present": true,
+      "heap_after_registration": {
+        "total": 5687,
+        "free": 375,
+        "largest": 140
+      }
+    },
+    {
+      "version": "0.1.3",
+      "image_sha256": "c80407768ba7f63f29ae58e72da71ab8c5e9b91f9b85484d2b12ef2793d42098",
+      "reserved_fixture_bytes": 4560,
+      "ink_service_registered": false,
+      "state_present": false,
+      "heap_after_registration": {
+        "total": 5687,
+        "free": 1107,
+        "largest": 872
+      }
+    }
+  ],
+  "limitation": "4560-byte reservation is a controlled regression fixture, not a measurement of the device BLE heap. GATT registration/transport and RTOS scheduling are mocked; physical root cause remains to be confirmed."
+}

@@ -1,0 +1,143 @@
+{
+  "display_scheduling": {
+    "page_transitions": [
+      {
+        "source": 0,
+        "target": 3,
+        "physical_update_calls": 1,
+        "old_page_repainted": false
+      },
+      {
+        "source": 3,
+        "target": 3,
+        "physical_update_calls": 1,
+        "old_page_repainted": false
+      },
+      {
+        "source": 3,
+        "target": 2,
+        "physical_update_calls": 1,
+        "old_page_repainted": false
+      },
+      {
+        "source": 2,
+        "target": 3,
+        "physical_update_calls": 1,
+        "old_page_repainted": false
+      },
+      {
+        "source": 3,
+        "target": 1,
+        "physical_update_calls": 1,
+        "old_page_repainted": false
+      },
+      {
+        "source": 1,
+        "target": 3,
+        "physical_update_calls": 1,
+        "old_page_repainted": false
+      },
+      {
+        "source": 3,
+        "target": 0,
+        "physical_update_calls": 1,
+        "old_page_repainted": false
+      },
+      {
+        "source": 0,
+        "target": 2,
+        "physical_update_calls": 1,
+        "old_page_repainted": false
+      },
+      {
+        "source": 2,
+        "target": 2,
+        "physical_update_calls": 1,
+        "old_page_repainted": false
+      },
+      {
+        "source": 2,
+        "target": 1,
+        "physical_update_calls": 1,
+        "old_page_repainted": false
+      },
+      {
+        "source": 1,
+        "target": 2,
+        "physical_update_calls": 1,
+        "old_page_repainted": false
+      },
+      {
+        "source": 2,
+        "target": 0,
+        "physical_update_calls": 1,
+        "old_page_repainted": false
+      },
+      {
+        "source": 0,
+        "target": 1,
+        "physical_update_calls": 1,
+        "old_page_repainted": false
+      },
+      {
+        "source": 1,
+        "target": 1,
+        "physical_update_calls": 1,
+        "old_page_repainted": false
+      },
+      {
+        "source": 1,
+        "target": 0,
+        "physical_update_calls": 1,
+        "old_page_repainted": false
+      },
+      {
+        "source": 0,
+        "target": 0,
+        "physical_update_calls": 1,
+        "old_page_repainted": false
+      }
+    ],
+    "standalone_sync_delay_seconds": 2,
+    "refresh_busy_status": "immediate and session-bound",
+    "refresh_time_profile_mode_action_image_begin": "immediate not-queued BUSY",
+    "small_mtu_status": "PASS",
+    "queued_request_preserved": true
+  },
+  "result": "PASS",
+  "candidate_sha256": "797300c00bca5fac58cc562e6438cf5bd580993aeef23632a5d1595056e8d953",
+  "checks": [
+    "Default clock mode, Monday week start, no boot display or optional NFC allocation",
+    "BATMON VDDS conversion, invalid readings, signed fractional die temperature and signed factory trim; enable only, no status/calibration/regulator writes",
+    "3267 Gregorian month edges through the 2106 protocol limit, 2000/2028 leap days and non-leap 2100; 1390 independent HKO lunar dates in 2025/2026/2028/2033, leap sixth and eleventh months",
+    "Candidate instruction output produces both 212x104 reference previews; no black/red pixel overlap, identity and calendar are dynamic",
+    "Full-only fallback redraws minute ticks once, seconds do not; 23:59:59 to New Year updates time/date/weekday/lunar header with CCCD disabled as a disconnect model",
+    "Calendar crosses month at midnight and refreshes sensor values hourly, with no per-minute full refresh",
+    "Six-row calendar month keeps all dates inside the footer border",
+    "Mono converts red accents to black and clears red RAM; transform 11 corrects both planes against transform 3",
+    "Streaming renderer yields every eight columns, accepts a queued BLE status callback during a yield, drains it after display, uses no framebuffer and keeps the existing core allocation",
+    "Unset time and timezone-adjusted dates outside unsigned Unix range show an unsynchronized page instead of wrapping to a false date",
+    "RTC counter wrap preserves elapsed seconds; protocol end saturates instead of returning a false 1970 date",
+    "All 16 directed native-page transitions coalesce SET_TIME plus mode into one target update across a minute boundary; standalone sync waits two seconds; display-busy status and not-queued admission replies remain prompt/session-bound"
+  ],
+  "gregorian_edges": 3267,
+  "independent_hko_dates": 1390,
+  "previews": [
+    {
+      "mode": 2,
+      "preview": "docs/previews/clock.png",
+      "black_sha256": "da6191cd9f6723732768eb6d8a086c293cc7bd1351302b04cd16f6b8d27b6b78",
+      "red_sha256": "e7473eda6b03f3e4dd84175316b22f0e7f9b224a09ce9a7909f0726f72ce973c"
+    },
+    {
+      "mode": 1,
+      "preview": "docs/previews/calendar.png",
+      "black_sha256": "30e9fbcdf4d6fc957252208e05e6fdecd29de3aa3d4995bae5f7d811c916e973",
+      "red_sha256": "5da52ab241fad8383b0b773094a384be826ca5b5d5a481846e52ae8aedcc05ac"
+    }
+  ],
+  "native_epd_stack_minimum": "0x20001eb0",
+  "native_epd_stack_headroom_bytes": 352,
+  "elapsed_seconds": 68.265,
+  "limitations": "BATMON values, BLE/RTOS, bus and panel are modeled; date vector batching uses a test-only Thumb trampoline in extra emulator RAM. No real voltage/temperature accuracy, refresh duration, pigment appearance, power or date retention across a power cut has been measured."
+}

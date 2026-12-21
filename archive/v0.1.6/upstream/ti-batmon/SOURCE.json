@@ -1,0 +1,10 @@
+{
+  "sdk": "simplelink_cc2640r2_sdk_5_30_01_11",
+  "chip": "cc26x0r2",
+  "reference": "BATMON register format and calibrated temperature formula; VDDS supply, not independently routed battery terminal",
+  "files": {
+    "driverlib/aon_batmon.c": "cb2c31a50e0f8853e3a3df196d51825b039b984296e905a4cbbe8acf6492243f",
+    "driverlib/aon_batmon.h": "abeea39b6b3bfd058faaf44694bdef76f75ebdbae7166a05ef6596ff01706f38",
+    "inc/hw_aon_batmon.h": "f76f3b224e592fda03445404412c9e1f78aec14a36a14e50a6f7caefe6eb038f"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/solokeys/solo2",
+  "commit": "94db473776071e6027588c2b9b42596f167de7d7",
+  "source_path": "components/fm11nc08/src/chip.rs",
+  "license_path": "LICENSE-APACHE",
+  "use": "Reference for mode-1 SPI register/FIFO/EEPROM commands and UID/BCC layout; independent bounded Type4/NDEF implementation; no regulator settings imported"
+}

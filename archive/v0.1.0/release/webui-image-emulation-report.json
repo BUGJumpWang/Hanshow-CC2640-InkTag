@@ -1,0 +1,8 @@
+{
+  "result": "PASS",
+  "source": "Real InkTag WebUI encoder -> compiled Cortex-M3 adapter -> original EPD ABI",
+  "frame_bytes": 5512,
+  "chunks": 24,
+  "crc32": "0xccea88fc",
+  "limitation": "Original hardware EPD functions and radio are mocked"
+}

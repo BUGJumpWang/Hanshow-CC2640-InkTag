@@ -1,0 +1,412 @@
+{
+  "repositories": {
+    "ink-tag": {
+      "url": "https://github.com/solar2ain/ink-tag",
+      "requested_ref": "main",
+      "commit_sha": null,
+      "reason": "GitHub API rate limited; actual file content pinned below",
+      "version_json": {
+        "version": "0.2.2.1",
+        "recoveryVersion": "1.0.1",
+        "telinkRecoveryVersion": "1.0.2",
+        "webuiVersion": "0.2.2.1",
+        "major": 0,
+        "minor": 2,
+        "patch": 2,
+        "revision": 1,
+        "protocolVersion": 16,
+        "otaVersion": 202
+      }
+    },
+    "ihope": {
+      "url": "https://github.com/ihopenot/ihopebleepd",
+      "reference_commit": "9b1e5c8e4f2fa1b6761d3ff0c8f7907e7eb5a2be",
+      "note": "Local checkout contains BUG-Tags changes; only dithering.js copied for comparison"
+    },
+    "solokeys-fm11nc08": {
+      "url": "https://github.com/solokeys/solo2",
+      "reference_commit": "94db473776071e6027588c2b9b42596f167de7d7",
+      "source_path": "components/fm11nc08/src/chip.rs",
+      "irq_reference_commit": "45311f0b6761187d409ea3e7ea34f896810eb156",
+      "irq_source_path": "runners/lpc55/board/src/nfc.rs",
+      "note": "SPI, UID/BCC, RF FIFO and EEPROM command reference; independent Type4 implementation; energy configuration not imported; original source and Apache-2.0 license retained"
+    },
+    "canokeys-nfc": {
+      "url": "https://github.com/canokeys/canokey-core",
+      "reference_commit": "8b1681468ec29fd90990efa4b37f61699e83699a",
+      "source_path": "interfaces/NFC/nfc.c",
+      "note": "ISO-DEP 32-byte framing/chaining/retry reference; source and Apache-2.0 license retained"
+    }
+  },
+  "experimental_waveform": {
+    "source": "pinned golden BW ROM at 0x1459c; mask BB/WW; paired TP[0B] 3 to 6 and TP[2B] 12 to 15 relative to v0.1.8; active draw unchanged",
+    "revision": 4,
+    "encoding_reference": "upstream/clock-waveform/SOURCE.json",
+    "default_policy": "continuous after initial full baseline, limit=0; count saturates at 255",
+    "golden_sha256": "f3cf3ff5f23d0be98b13a03964f11f50d90af9d989d289557031b9d8389b60d1",
+    "historical_reference": "upstream/waveshare-partial/SOURCE.json; v0.1.6 only; MIT permission retained",
+    "qualification": "v0.1.10 erase halo NOT_TESTED on target panel; v0.1.9 user photo after automatic 21:09 to 21:10 shows residue; same LUT as v0.1.9; no claim of electrical charge balance or physical fringe diagnosis",
+    "erase_halo": {
+      "radius_pixels": 1,
+      "excludes_target_black": true,
+      "new_plane_changed": false,
+      "source_record": "upstream/clock-edge/SOURCE.json"
+    }
+  },
+  "mcu_presentation": {
+    "identity": "cc2640r2_stellar_m3n",
+    "label": "CC2640R2F",
+    "source_record": "upstream/webui-label/SOURCE.json",
+    "source_patch": "tools/webui-cc2640r2f.patch",
+    "browser_script": "tools/inktag-cc2640-label.user.js",
+    "online_deployment": "NOT_PERFORMED"
+  },
+  "page_assets": {
+    "font": "Fusion Pixel Font 2026.11.10, OFL-1.1; upstream/page-font/",
+    "lunar": "Node.js 22.20.0 ICU 77.1; upstream/calendar/",
+    "independent_reference": "Hong Kong Observatory date facts, 2025/2026/2028/2033"
+  },
+  "online_entry": {
+    "protocol": 16,
+    "client_build": "web-af17b4064a2ebd261b74",
+    "asset": "index-C1XlHDyd.js"
+  },
+  "files": {
+    "calendar/hko-reference-dates.json": {
+      "bytes": 125651,
+      "sha256": "3b5b1b4eae6a29bd7580ccdd66c33a7b6c04c58d250ed3a04ffe302ee5f74e83"
+    },
+    "calendar/lunar-years.json": {
+      "bytes": 251503,
+      "sha256": "a5a242145eff2f13e1f3517983ca1ffc069193979f0c18a9a971e45a39744e45"
+    },
+    "canokeys-nfc/LICENSE": {
+      "bytes": 11343,
+      "sha256": "259f2590df7123296b65ec494f5ab71d7b169183483cca536ed99aa7497001f1"
+    },
+    "canokeys-nfc/nfc.c": {
+      "bytes": 5835,
+      "sha256": "0174e30598d18f55aa77947fbfac77d2924287b668e05e1ffa5acc55ae631434"
+    },
+    "canokeys-nfc/SOURCE.json": {
+      "bytes": 346,
+      "sha256": "f1f8df744c3e52480098026250888be789d541d2695ff6ce30943df50e3a22f7"
+    },
+    "clock-edge/SOURCE.json": {
+      "bytes": 1268,
+      "sha256": "8f3c20e8942a354dc2207df1d99502f163194ff96ca55cc8288dc43316bd7049"
+    },
+    "clock-edge/v019-photo-transition.json": {
+      "bytes": 967,
+      "sha256": "1951c999f65d38043ba16b8143b2c6de6da4c306fa6422d2e59bdd58c6cf5c9a"
+    },
+    "clock-waveform/SOURCE.json": {
+      "bytes": 1223,
+      "sha256": "7bf7ec85d77cb42f4d743c85757aa13d1dd361f53b6b792337764ba4b2e96bf1"
+    },
+    "ihope/dithering.js": {
+      "bytes": 7373,
+      "sha256": "ddf872b5bc2090b02e3f200c097f5177ccca0fee3cbbca128de6e02003390691"
+    },
+    "ihope-golden.bin": {
+      "bytes": 131072,
+      "sha256": "2f9a78cdead84713a704891a53c60276799f9441c6033b4f192c29c93bd9df4d"
+    },
+    "ihopebleepd/.git/config": {
+      "bytes": 199,
+      "sha256": "8b6ef8f1be2763c462b2501887107e712c39330d4d770f50b19ef7451d218cc6"
+    },
+    "ihopebleepd/.git/description": {
+      "bytes": 73,
+      "sha256": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee"
+    },
+    "ihopebleepd/.git/HEAD": {
+      "bytes": 25,
+      "sha256": "b54be8326e7dcef9ca3e75c8bf67e3426b5ccb7be3dbae3d3f4dfcddcb699fd8"
+    },
+    "ihopebleepd/.git/hooks/applypatch-msg.sample": {
+      "bytes": 478,
+      "sha256": "0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7"
+    },
+    "ihopebleepd/.git/hooks/commit-msg.sample": {
+      "bytes": 1972,
+      "sha256": "efc1401b0e99d1ff51494d154d98b46c1e99059bcd8bf9f73cecde19fd3eb23b"
+    },
+    "ihopebleepd/.git/hooks/fsmonitor-watchman.sample": {
+      "bytes": 4611,
+      "sha256": "9159720099ad5595b8e66645cbfd47763c1e920f46e0b50ae75e642bbec57ef0"
+    },
+    "ihopebleepd/.git/hooks/post-update.sample": {
+      "bytes": 189,
+      "sha256": "81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5"
+    },
+    "ihopebleepd/.git/hooks/pre-applypatch.sample": {
+      "bytes": 424,
+      "sha256": "e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475"
+    },
+    "ihopebleepd/.git/hooks/pre-commit.sample": {
+      "bytes": 1649,
+      "sha256": "57185b7b9f05239d7ab52db045f5b89eb31348d7b2177eab214f5eb872e1971b"
+    },
+    "ihopebleepd/.git/hooks/pre-merge-commit.sample": {
+      "bytes": 416,
+      "sha256": "d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53"
+    },
+    "ihopebleepd/.git/hooks/pre-push.sample": {
+      "bytes": 1374,
+      "sha256": "ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a"
+    },
+    "ihopebleepd/.git/hooks/pre-rebase.sample": {
+      "bytes": 4898,
+      "sha256": "4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3"
+    },
+    "ihopebleepd/.git/hooks/pre-receive.sample": {
+      "bytes": 544,
+      "sha256": "a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989"
+    },
+    "ihopebleepd/.git/hooks/prepare-commit-msg.sample": {
+      "bytes": 1492,
+      "sha256": "e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619"
+    },
+    "ihopebleepd/.git/hooks/push-to-checkout.sample": {
+      "bytes": 2783,
+      "sha256": "a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f"
+    },
+    "ihopebleepd/.git/hooks/sendemail-validate.sample": {
+      "bytes": 2308,
+      "sha256": "44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92"
+    },
+    "ihopebleepd/.git/hooks/update.sample": {
+      "bytes": 3650,
+      "sha256": "8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106"
+    },
+    "ihopebleepd/.git/info/exclude": {
+      "bytes": 240,
+      "sha256": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1"
+    },
+    "ihopebleepd-main.zip": {
+      "bytes": 389120,
+      "sha256": "02c56e973f1cf91e1d08c60cd02acc3d3e107340fd00931658ff516cff2e41a1"
+    },
+    "ink-tag/FETCHED.json": {
+      "bytes": 734,
+      "sha256": "3dc5565539303bd585c757c3bca00df395e713933170cfb5d6f5dcbda6c49558"
+    },
+    "ink-tag/firmware/common/epd/inktag_epd_commands.c": {
+      "bytes": 798,
+      "sha256": "222b9e714f8b7504709d35206a332cc80fa0bb52a2588feac7f906aee32b34f7"
+    },
+    "ink-tag/firmware/common/epd/inktag_epd_service.c": {
+      "bytes": 572,
+      "sha256": "47d7cf2ae57f9ea986e700c1ec08362a9dd493bf0cc9c0a0f4d5b8fc6e0a07fc"
+    },
+    "ink-tag/firmware/common/epd/inktag_epd_service.h": {
+      "bytes": 571,
+      "sha256": "1954648f81c4b29e61458f667cf8c302b90c2aa4719cc82bc3f2f4f3577a2a0e"
+    },
+    "ink-tag/firmware/common/epd/inktag_protocol_v2.h": {
+      "bytes": 17716,
+      "sha256": "0cb956367a93e02c9262f11e1f9079c7bfeeb280f5c88391f0cb9d70e4523a92"
+    },
+    "ink-tag/firmware/common/protocol/inktag_protocol_core.h": {
+      "bytes": 4052,
+      "sha256": "53a17e71152b522bae9f63ebca19e6d394d5f600cec391b863fcb0f654b3148d"
+    },
+    "ink-tag/firmware/ports/nordic/common/src/inktag_nrf_epd_service.c": {
+      "bytes": 119510,
+      "sha256": "da420b0a3109bf91f2e26cd61fddecef2f9c073e0c18fa52c23d4bfdb39d9e34"
+    },
+    "ink-tag/firmware/ports/nordic/common/src/inktag_nrf_protocol_v2.inc": {
+      "bytes": 177245,
+      "sha256": "0c265ac028f27eb10ad688d4b4ae68e44f8c4840e7dd952ac7fbbe8bd89ea382"
+    },
+    "ink-tag/LICENSE": {
+      "bytes": 34523,
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    "ink-tag/packages/inktag-client-core/src/decoders.ts": {
+      "bytes": 6734,
+      "sha256": "cf52babcffe433876866a313367bbfdd35fc92c45df598b90ee39d6e29af55d8"
+    },
+    "ink-tag/packages/inktag-client-core/src/generated/commands-v2.ts": {
+      "bytes": 21250,
+      "sha256": "44bd4f2ba209502d0459ae0d0ff40d2bffdf416682ed909a7de7bc1ddab4a05a"
+    },
+    "ink-tag/packages/inktag-client-core/src/generated/release-v1.ts": {
+      "bytes": 3482,
+      "sha256": "853b827c4d3371950e1c0635f25b80e9c3cbc23fe33272a477ef9579bea7bd25"
+    },
+    "ink-tag/packages/inktag-client-core/src/image-layout.ts": {
+      "bytes": 3211,
+      "sha256": "b7e0874af10ce295549e241a8554a3103685bd7d14d9023488171ad96a31c42a"
+    },
+    "ink-tag/packages/inktag-client-core/src/image-processing.ts": {
+      "bytes": 6593,
+      "sha256": "3e0c244034a6622fc0fe646f0c1889a150c41169bca164a352c103c03662b65b"
+    },
+    "ink-tag/packages/inktag-client-core/src/image.ts": {
+      "bytes": 17579,
+      "sha256": "a5d40266034ac17b87cd5e32bb56d8f7a64afaeff34dc4e99abb2e7100a85584"
+    },
+    "ink-tag/packages/inktag-client-core/src/screen.ts": {
+      "bytes": 8435,
+      "sha256": "e433c5282a6bb6fc65a4cd697160ac967a607c8a0bfcccfe38d5c0d5a0791875"
+    },
+    "ink-tag/version.json": {
+      "bytes": 227,
+      "sha256": "872bbeac6740f6730b1d659d072e08943c51774477a64110d6247a8c9797023e"
+    },
+    "ink-tag/webui/src/components/AppShell.tsx": {
+      "bytes": 3878,
+      "sha256": "83270ceca221b34265cfac94df3b2fb537c01e177a38df2eeb43691b1aafd3af"
+    },
+    "ink-tag/webui/src/components/DeviceBar.tsx": {
+      "bytes": 16968,
+      "sha256": "9a00f600809030ed6248ec5906bba82cb1066b2574d9984fdfcaacc8a8af6878"
+    },
+    "ink-tag/webui/src/pages/DashboardPage.tsx": {
+      "bytes": 18986,
+      "sha256": "10b266deb32f62422cac0963445214192cd827e6dd717667d2f9ece2ab550b2c"
+    },
+    "ink-tag/webui/src/pages/DevicePage.tsx": {
+      "bytes": 77380,
+      "sha256": "d4cd479588938d3398adc4f439682a7b658f081c6a3f03a0f7e1ffe0290b78fe"
+    },
+    "ink-tag/webui/src/protocol/bluetoothDiscovery.ts": {
+      "bytes": 1734,
+      "sha256": "6adac6a307e705e3991e1531ae1afc36144f5d838d6147102983815da99e11c5"
+    },
+    "ink-tag/webui/src/protocol/boards.ts": {
+      "bytes": 7625,
+      "sha256": "c55c1507f80ac5fb4a31bd615d4f70ba2ba2e1b31eb8637f0ba5369aa7f53d3f"
+    },
+    "ink-tag/webui/src/protocol/client.ts": {
+      "bytes": 204220,
+      "sha256": "e99c24fa2f8bde6478c58ebbae18e606a08d102f40521552f46e5d28a9b04a2d"
+    },
+    "ink-tag/webui/src/protocol/deviceSettings.ts": {
+      "bytes": 20648,
+      "sha256": "55b287da2b2d70893a400ae057c6a764012d50d61e2cf76b3017c18be7f6c931"
+    },
+    "ink-tag/webui/src/protocol/generatedCommandsV2.ts": {
+      "bytes": 145,
+      "sha256": "8db958d177b2f2414be93434bed32c6272474689af195c0f117e414b785ccedb"
+    },
+    "ink-tag/webui/src/protocol/generatedReleaseV1.ts": {
+      "bytes": 133,
+      "sha256": "f411ece70d3f59a26e791f86a57115920cb741e9e171ac78c00c73529baab3b6"
+    },
+    "ink-tag/webui/src/protocol/image.ts": {
+      "bytes": 208,
+      "sha256": "56ace724288b8016eb34d08851b22811e5d692a9962b5985539a7b49bc6afc57"
+    },
+    "ink-tag/webui/src/protocol/nfcCommand.ts": {
+      "bytes": 6258,
+      "sha256": "8a15b3b38da5ac17b3a7da7c7bf741ce417b193e2e49ebf1c93a2dc3d13a724d"
+    },
+    "ink-tag/webui/src/protocol/screen.ts": {
+      "bytes": 5314,
+      "sha256": "8d1f9788add3c22af4523998441f0db5f5d06f37b1920dc6d42e675dfcffa7a7"
+    },
+    "ink-tag/webui/src/protocol/temperatureSources.ts": {
+      "bytes": 1768,
+      "sha256": "ad510dcad79438ff8a55d5c5dd52744032bd6c73b30bcfab7802b7bbd23d0562"
+    },
+    "ink-tag/webui/src/protocol/testOperations.ts": {
+      "bytes": 495,
+      "sha256": "cc110bed24a5b21b73193dc24750535c0b8cbff318bb2190a7ca1b036bf2cd15"
+    },
+    "ink-tag-main.zip": {
+      "bytes": 1447363,
+      "sha256": "19701b37dcdb597f770a38d76de85ed57dc5c3b64db16a2ee5758cec785ede54"
+    },
+    "ink-tag-online.html": {
+      "bytes": 1466,
+      "sha256": "a2f118316d87e0791204d08424ef1938dffd9740da987433a0344d5d932a62ad"
+    },
+    "page-font/LICENSES/ark-pixel/OFL.txt": {
+      "bytes": 4412,
+      "sha256": "3ab41567e68e3988ba1ef16dd2644eca95ca5648ea12e7d46e6287fc0bbe5aee"
+    },
+    "page-font/LICENSES/boutique-bitmap-9x9/OFL.txt": {
+      "bytes": 6566,
+      "sha256": "265f3814079511b3f3fce9003cb60a1402fa792849c5cae79e5998939eb02617"
+    },
+    "page-font/LICENSES/galmuri/LICENSE.txt": {
+      "bytes": 4360,
+      "sha256": "86a3ee9495f942f0243f18c103da9faca27adb88142613edb8bb852e56c892c1"
+    },
+    "page-font/OFL.txt": {
+      "bytes": 4418,
+      "sha256": "bc518cf64b8032c07690f33cc270c35c179255a6ac8efa7c165ebae7e8f76a63"
+    },
+    "page-font/SOURCE.json": {
+      "bytes": 548,
+      "sha256": "17d22eb957612be75322e78d9893540749b6ba1dc2297a9efc6ffae2a57c3645"
+    },
+    "page-font/source.woff2": {
+      "bytes": 409108,
+      "sha256": "5e6f049fe8a108614fa7c2d836ef79aa7e7cfb26997685d1b26278a163c05e87"
+    },
+    "page-font/subset.json": {
+      "bytes": 8143,
+      "sha256": "da5636e2216e1d58a92035ff2d5ec1d0b523b71ebb70d754d9e3896bd3457c6f"
+    },
+    "solokeys-fm11nc08/chip.rs": {
+      "bytes": 29412,
+      "sha256": "2a6d75c54e4ccb7ecf6d9bdc820e2be0b0dcc6e6a9b0ac2399fdbc36bddffd36"
+    },
+    "solokeys-fm11nc08/IRQ-SOURCE.json": {
+      "bytes": 376,
+      "sha256": "7915c61b4f8e7ad724cc7ff4651737b650368b1c39fd7be59819321b27f65fb6"
+    },
+    "solokeys-fm11nc08/LICENSE-APACHE": {
+      "bytes": 10255,
+      "sha256": "4d10fe5f3aa176b05b229a248866bad70b834c173f1252a814ff4748d8a13837"
+    },
+    "solokeys-fm11nc08/LICENSE-APACHE-irq-reference": {
+      "bytes": 10255,
+      "sha256": "4d10fe5f3aa176b05b229a248866bad70b834c173f1252a814ff4748d8a13837"
+    },
+    "solokeys-fm11nc08/nfc-irq-reference.rs": {
+      "bytes": 8080,
+      "sha256": "590024a4016dd4510f4c4b67c620c9a1bf6e8281993b5a5ed79fb321bc2c6ece"
+    },
+    "solokeys-fm11nc08/SOURCE.json": {
+      "bytes": 365,
+      "sha256": "adf8dfa4f3c4bd71b082296bd07d76b21c591a123c166696b839bb515021aff9"
+    },
+    "ti-batmon/aon_batmon.c": {
+      "bytes": 3937,
+      "sha256": "cb2c31a50e0f8853e3a3df196d51825b039b984296e905a4cbbe8acf6492243f"
+    },
+    "ti-batmon/aon_batmon.h": {
+      "bytes": 11354,
+      "sha256": "abeea39b6b3bfd058faaf44694bdef76f75ebdbae7166a05ef6596ff01706f38"
+    },
+    "ti-batmon/hw_aon_batmon.h": {
+      "bytes": 14344,
+      "sha256": "f76f3b224e592fda03445404412c9e1f78aec14a36a14e50a6f7caefe6eb038f"
+    },
+    "ti-batmon/SOURCE.json": {
+      "bytes": 522,
+      "sha256": "e68bdaf0f871a8172db656a409ecf5039c2e51bdc462476ce0d0ad131ed0428f"
+    },
+    "waveshare-partial/EPD_2in13_V2.c": {
+      "bytes": 13509,
+      "sha256": "3e3a495dd1725c7e994424bb44e64c832d0191d612b2edc5c174a14132e0d914"
+    },
+    "waveshare-partial/LICENSE": {
+      "bytes": 2326,
+      "sha256": "c2816a5ff1f69a20b79c7013b268ddbb3151f05af77bfdeb03d3cb70f186af9f"
+    },
+    "waveshare-partial/SOURCE.json": {
+      "bytes": 674,
+      "sha256": "e43b3e05c07aed0e388b57491cb1c486974ec36333362a78eec7cf4689f5ca21"
+    },
+    "webui-label/SOURCE.json": {
+      "bytes": 1559,
+      "sha256": "5ca367a2e9007f6a88525f2b851ed56d78a68ae54f181b199e05edddd369411a"
+    }
+  }
+}

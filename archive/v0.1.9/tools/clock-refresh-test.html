@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stellar-M3N 时钟局刷测试</title>
+<style>body{font:16px/1.6 system-ui;max-width:760px;margin:36px auto;padding:0 20px;color:#202734}button{font:inherit;padding:8px;margin:5px 8px 5px 0}pre{white-space:pre-wrap;background:#f1f4f7;padding:16px}h1{font-size:24px}.note{border-left:3px solid #b27818;padding-left:14px}</style>
+<h1>v0.1.9 连续时钟局刷测试</h1>
+<p>先在原 Ink-Tag 网页校时并显示时钟，再断开该网页，用支持 Web Bluetooth 的 Chrome/Edge 连接此页。此页仅查询或设置刷新实验策略，不校时、不初始化 NFC、不上传数据。</p>
+<p class="note">默认：首次全刷建立基准，之后连续局刷，不按次数穿插全刷。v0.1.8 的残影继续减轻，但用户仍看到极淡红色和黑色笔画边缘。v0.1.9 将擦除行的正反处理时序配对延长，保留写黑有效输出，效果仍待实测。请确认固件为 0.1.9.1。观察残影是否随分钟累积，并留意红色、背景与边缘；出现异常切“仅全刷”。设置只在 RAM 中，复位恢复连续局刷默认值。有效 VDDS 低于 2.5 V 时自动刷新暂停。</p>
+<button id="connect">连接 InkTag</button><button id="read" disabled>读取状态</button><button id="full" disabled>仅全刷</button><button id="continuous" disabled>连续局刷（默认）</button><button id="one" disabled>一次局刷后全刷（对照）</button><button id="five" disabled>连续 5 次后全刷</button><button id="disconnect" disabled>断开连接</button>
+<pre id="log">尚未连接</pre>
+<p>改变策略会令旧基准失效，下一次任务处理先全刷。正常局刷后屏幕仍会关电，两平面每次重新写入。连续模式仅更新时分，日期、农历、温度和电压图标随下次全刷更新；跨日、重新校时、漏分钟或页面/配置改变仍会重建全刷基准。计数到 255 后饱和，表示至少 255 次，不会因此转全刷。BUSY 超时会关屏并锁定显示操作，读取状态仍可用；排查供电后 MCU 复位才能解除。出现残影或偏红时先切“仅全刷”，复位后需重新设置；若已锁定故障，先排查供电并复位，必要时回退 v0.1.5。</p>
+<script>
+'use strict';
+const SERVICE='62750001-d828-918d-fb46-b6c11c675aec',COMMAND='62750002-d828-918d-fb46-b6c11c675aec',VERSION='62750003-d828-918d-fb46-b6c11c675aec';
+let device,characteristic,transaction=0,pending=null;
+const el=id=>document.getElementById(id),log=s=>el('log').textContent=String(s);
+const state=connected=>{for(const id of ['read','full','continuous','one','five','disconnect'])el(id).disabled=!connected;el('connect').disabled=connected};
+function notification(event){
+ const v=event.target.value,data=new Uint8Array(v.buffer,v.byteOffset,v.byteLength);
+ if(!pending||data[0]!==0x7c||data[1]!==pending.tx)return;
+ const p=pending;pending=null;clearTimeout(p.timer);
+ if(data[2])p.reject(Error('设备返回状态 '+data[2]));else p.resolve(data.slice(3));
+}
+async function request(payload=new Uint8Array()){
+ if(!characteristic||!device.gatt.connected)throw Error('请先连接设备');
+ if(pending)throw Error('上一请求尚未完成');
+ const tx=transaction=transaction%255+1,frame=new Uint8Array(3+payload.length);frame.set([0x7c,tx,0x10]);frame.set(payload,3);
+ return new Promise((resolve,reject)=>{
+  const timer=setTimeout(()=>{pending=null;reject(Error('请求超时'))},30000);pending={tx,resolve,reject,timer};
+  characteristic.writeValueWithResponse(frame).catch(error=>{if(pending?.tx===tx){pending=null;clearTimeout(timer);reject(error)}});
+ });
+}
+async function readStatus(payload){
+ const p=await request(payload);if(p.length!==6||p[0]!==1)throw Error('不支持的局刷状态格式');
+ const data={format:'StellarM3N-clock-partial-v1',enabled:!!p[1],partialLimit:p[2],continuous:!!p[1]&&p[2]===0,partialCount:p[3],countSaturated:p[3]===255,baselineValid:!!(p[4]&1),displayFault:!!(p[4]&2),lastWasPartial:!!(p[4]&4),lowVoltageDeferred:!!(p[4]&8),busyRequestedDelayBudgetSeconds:p[5]};
+ log(JSON.stringify(data,null,2));return data;
+}
+el('connect').onclick=async()=>{try{
+ if(!navigator.bluetooth)throw Error('需要支持 Web Bluetooth 的 Chrome/Edge；必要时从 localhost 打开此文件。');
+ device=await navigator.bluetooth.requestDevice({filters:[{namePrefix:'InkTag_'}],optionalServices:[SERVICE]});
+ const server=await device.gatt.connect(),service=await server.getPrimaryService(SERVICE),version=await service.getCharacteristic(VERSION),v=await version.readValue();
+ if(v.byteLength!==5||v.getUint8(0)!==0x10||(v.getUint8(1)*65536+v.getUint8(2)*256+v.getUint8(3))<0x109)throw Error('需要本项目 v0.1.9 或以上固件');
+ characteristic=await service.getCharacteristic(COMMAND);characteristic.addEventListener('characteristicvaluechanged',notification);await characteristic.startNotifications();
+ device.addEventListener('gattserverdisconnected',()=>{state(false);characteristic=null;if(pending){clearTimeout(pending.timer);pending.reject(Error('连接断开'));pending=null}});
+ state(true);await readStatus();
+}catch(e){log(e.message);if(device?.gatt.connected)device.gatt.disconnect();state(false)}};
+const action=payload=>async()=>{try{await readStatus(payload)}catch(e){log(e.message)}};
+el('read').onclick=action();el('full').onclick=action(new Uint8Array([1,0,0]));el('continuous').onclick=action(new Uint8Array([1,1,0]));el('one').onclick=action(new Uint8Array([1,1,1]));el('five').onclick=action(new Uint8Array([1,1,5]));
+el('disconnect').onclick=()=>device?.gatt.disconnect();
+</script></html>

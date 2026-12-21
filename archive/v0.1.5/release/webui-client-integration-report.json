@@ -1,0 +1,22 @@
+{
+  "result": "PASS",
+  "candidate_sha256": "1c5d267b557f92f3fba1b98c1087cfcff1c29ee2c14a10dc7d6aad186862b537",
+  "source": "26 actual WebUI client methods and actual unknown-board LED resolver talking to compiled Cortex-M3 firmware",
+  "checks": [
+    "HELLO and complete core initialization",
+    "concurrent background time sync and detail reads; actual status/source decoders store 3.000 V and 24 C die temperature",
+    "original display-settings decoder",
+    "actual RGB capability resolver and LED off/all settings",
+    "original listTests/testLed/locateDevice/stopLocateDevice methods",
+    "original NFC capabilities/status/NDEF decoders and writeNfcWebLink method; RF EEPROM provisioning only on explicit valid NDEF write",
+    "clear with WebUI extra argument and COMPLETE event",
+    "native clock/calendar via original syncTime/runV2DisplayWork",
+    "24 real upload chunks via original writeV2TransferChunk and commitV2Transfer",
+    "all request flags carry original release-v1 tag 0x10",
+    "no unmatched pending requests/completions or warning/error logs",
+    "actual local backup HTML script, JSON download, default NDEF provisioning, wrong-UID refusal and UID-bound RF restore against compiled firmware; DOM/Web Bluetooth transport mocked"
+  ],
+  "requests": 67,
+  "maintenance_requests": 9,
+  "limitation": "BLE characteristic, unknown-board lookup, UI store and physical hardware are test doubles"
+}

@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "source": "Unmodified ihope EPD driver machine code executes through GPIO/SPI boundaries",
+  "checks": [
+    "BWR init/prepare/write/update/sleep sequence",
+    "real black/red RAM bytes from WebUI encoder",
+    "WebUI clear writes white/empty accent",
+    "native clock passes through original LUT and driver",
+    "task stack stays within original 900-byte allocation"
+  ],
+  "epd_stack_bottom": "0x20001d50",
+  "measured_minimum_sp": "0x20001ee8",
+  "observed_stack_headroom_bytes": 408,
+  "limitation": "PIN/SPI hardware, delays, busy GPIO, heap and BLE ICall dispatch are mocked; RTOS preemption and radio are not executed"
+}

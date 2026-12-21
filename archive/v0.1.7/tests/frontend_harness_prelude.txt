@@ -1,0 +1,45 @@
+import { decodeScreenConfig } from '../frontend-webui/screen.ts'
+import { decodeDisplaySettings, emptyDeviceSettingsCapabilities, encodeLedSettings, decodeLedSettingsPayload } from '../frontend-webui/deviceSettings.ts'
+import { encodeReleaseRequestFlags } from '../frontend-core/generated/release-v1.ts'
+import { ActivationSchemeV2, BusyPhaseV2, CapabilityV2, CapabilityExtensionV2, CommandV2, DisplayActionV2, DisplayModeV2, EventV2, NfcCapabilityV2, PROTOCOL_V2_VERSION, RequestFlagV2, StatusV2, SettingsSectionV2, TransferObjectV2, TestOperationV2 } from '../frontend-core/generated/commands-v2.ts'
+
+import { decodeTestOperations } from '../frontend-webui/testOperations.ts'
+import { decodeNfcCapabilities, decodeNfcNdef, decodeNfcStatus, encodeNfcNdef, encodeNfcUriRecord } from '../frontend-webui/nfcCommand.ts'
+
+const data = { connection:'connected', deviceId:'emulated-tag', boardId:'', action:'idle', capabilities:{}, settingsCapabilities:{}, logs:[], activation:{}, telemetry:{} }
+const store = new Proxy(data,{ get(object,property) {
+  if(property in object) return object[property]
+  if(property==='addLog') return (message,kind='info')=>object.logs.push({message,kind})
+  if(String(property).startsWith('set')) return (value)=>{
+    const name=String(property).slice(3);const key=name[0].toLowerCase()+name.slice(1)
+    if(['identity','capabilities','settingsCapabilities','telemetry'].includes(key)){
+      if(key==='identity') Object.assign(object,value)
+      else object[key]={...object[key],...value}
+    } else object[key]=value
+  }
+  return undefined
+}})
+const useDeviceStore={getState:()=>store,setState:(value)=>Object.assign(data,value)}
+const canonicalBoardId=(id)=>id
+const resolveBoardProfile=()=>null
+const firmwareFamilyProfile=()=>null
+const resolveBoardLedCapability=()=> 'none'
+const rememberDeviceEdition=async()=>undefined
+const emptyFirmwareActivation={}
+import { statusTemperatureTelemetry } from './temperatureSources.ts'
+const observeImageTiming=()=>undefined
+const displayWorkDetailFromLog=()=>null
+const sleep=(milliseconds)=>new Promise(resolve=>setTimeout(resolve,milliseconds))
+const v2StatusLabels={}
+class ProtocolV2Error extends Error { constructor(status,message='Protocol error') {super(message);this.status=status} }
+export const emulatedStore=data
+export class ExtractedInkTagClient {
+  constructor(characteristic) {
+    this.device={id:'emulated-tag'};this.server={connected:true};this.characteristic=characteristic
+    this.connectionGeneration=1;this.transferGeneration=1;this.disconnectRequested=false;this.protocolV2=true
+    this.v2Transaction=0;this.v2Pending=new Map();this.v2Completions=new Map()
+    this.writeQueue=Promise.resolve();this.v2RequestQueue=Promise.resolve();this.textDecoder=new TextDecoder()
+    this.imageMtu=20;this.v2WritePayload=20;this.v2WeekStart=1;this.v2Capabilities=0;this.v2CapabilityExtensions=0
+  }
+  passwordSupported(){return false}
+  async refreshTelemetryAfterDisplay() {}

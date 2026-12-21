@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/canokeys/canokey-core",
+  "commit": "8b1681468ec29fd90990efa4b37f61699e83699a",
+  "path": "interfaces/NFC/nfc.c",
+  "license": "Apache-2.0",
+  "usage": "Reference for 32-byte FIFO ISO-DEP chaining/duplicate handling. Independent bounded NDEF-only implementation; not a port of the smart-card application."
+}

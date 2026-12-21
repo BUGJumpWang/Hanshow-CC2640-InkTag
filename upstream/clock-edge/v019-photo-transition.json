@@ -1,0 +1,22 @@
+{
+  "nominal_draw_bits": 51,
+  "nominal_erase_bits": 246,
+  "old_ram_bytes": 2756,
+  "new_ram_bytes": 2756,
+  "result": "PASS_DIGITAL_TRACE_ONLY",
+  "candidate_sha256": "19faeffb8d2aa1489c5c2ee435e183d2950bb3b498aa490fdf9519699c4f1ac2",
+  "before": "2026-11-30T21:09:00+08:00",
+  "after": "2026-11-30T21:10:00+08:00",
+  "old_9_middle_segment": {
+    "x": 146,
+    "y": 52,
+    "old_bit": 0,
+    "new_bit": 1,
+    "nominal_lut_row": 1,
+    "sent_as_black_to_white": true
+  },
+  "lut_sha256": "0384660eb065cf709757ac65dd22b7e7d600927e4c298ad9b67b6dd238761965",
+  "interpretation": "The disappearing middle segment is included in the compiled black-to-white drive mask; photo alone does not measure applied voltage or pigment motion. Unchanged neighboring white pixels keep LUT3 source code 00; electrical no-drive is unproven.",
+  "writes_to_device": false,
+  "capture_type": "Compiled v0.1.9 SPI boundary emulation; not a physical bus capture"
+}

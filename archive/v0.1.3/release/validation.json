@@ -1,0 +1,40 @@
+{
+  "candidate_sha256": "c80407768ba7f63f29ae58e72da71ab8c5e9b91f9b85484d2b12ef2793d42098",
+  "offline_result": "PASS",
+  "hardware_result": "NOT_TESTED",
+  "reports": {
+    "emulation-report.json": {
+      "result": "PASS",
+      "sha256": "f20f6b5a34f42ab69e007b40f83ad346e2f8a6e4e495d85ec583bcae1e39995d"
+    },
+    "golden-epd-report.json": {
+      "result": "PASS",
+      "sha256": "00c8155951cca78e1c23fc9a8a0086a6aee03a31711e5b183e9c0dc66a2398e8"
+    },
+    "hardware-features-report.json": {
+      "result": "PASS",
+      "sha256": "9e571cf9af0f2ceed833f2326f2e056da4d13e66c4e7cba07c76212be640c575"
+    },
+    "image-audit-report.json": {
+      "result": "PASS",
+      "sha256": "48eacd23f4abf105cc5964eff8ad0793087554605388e6b3a6cf49bacb63d096"
+    },
+    "nfc-type4-report.json": {
+      "result": "PASS",
+      "sha256": "9870af22937f598d72c4b42445f806b1a391f7db17785a6ee2b8fc5b3efeb51b"
+    },
+    "webui-client-integration-report.json": {
+      "result": "PASS",
+      "sha256": "6434f7b39691d3c762afd200ab002c6cdad5b9034a571b052ea675ab0365838d"
+    },
+    "webui-contract-report.json": {
+      "result": "PASS",
+      "sha256": "3fb8f2d1912db253c9df2ac44fc98c5c4af2fde24fd24f4b6e28cdd66abe6461"
+    },
+    "webui-image-emulation-report.json": {
+      "result": "PASS",
+      "sha256": "d755be64ef6c3bb49612b776e750059a6b5883a4567ef63560b6fed419bf7297"
+    }
+  },
+  "upstream_snapshot_sha256": "f9251565f763c5da332ab80ea1bbc836c22b711c197685609471f888f92c9422"
+}
